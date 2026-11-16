@@ -6,10 +6,14 @@ Personal site of **Vinicius Gava** — Implementation Consultant for AI and work
 
 ## What's inside
 
-- **Showcase** — one interactive map component reused for three businesses (hospitality, sales, operations). All map data is fictional.
-- **HostMind** — case study of an AI guest-messaging agent (n8n + LangChain + RAG) with a confidence-based hand-off to people.
-- **Projects** — ClaimTrack, Jarvis, LostCheck, LiveRoute and HubMap.
-- **Journey** — experience at Master Vacation Homes, Social Solutions, Cainiao, Mercado Livre and Autoglass.
+English and Portuguese (EN/PT toggle in the menu; the choice is remembered).
+
+- **Intro** — "I still lead a team. Some of them are AI agents." 8 years leading 24/7 operations, now building AI agents with a person in the loop.
+- **01 · Interactive map** — one map component reused for three businesses (hospitality, sales, operations). All map data is fictional.
+- **02 · Behind the map** — HostMind (AI guest-messaging agent, n8n + LangChain + RAG) and LostCheck (missing-package pipeline, −90% misclassified).
+- **03 · AI, demystified** — a weekly LinkedIn series that explains AI agents in plain words.
+- **04 · Journey** — Master Vacation Homes, Social Solutions, Cainiao, Mercado Livre and Autoglass, plus education and toolbox.
+- **05 · Contact** — with a preview of my personal agent (under construction).
 
 ## How it's built
 
@@ -18,7 +22,7 @@ Plain static HTML, CSS and JavaScript, served by GitHub Pages. No build step, no
 - `index.html` — page shell and the component templates (`<template id="tpl-...">`)
 - `js/dc-lite.js` — a ~150-line template runtime: `{{holes}}`, loops (`<sc-for>`), conditions (`<sc-if>`), child components and `setState`
 - `js/components.js` — the page and the three maps as small components
-- `css/site.css` — styles
+- `css/site.css` — styles (palette: teal #05161A / #072E33 / #0C7075 with gold #D9A441)
 
 ### Security
 

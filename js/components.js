@@ -1,181 +1,197 @@
 DC.register('Main', (function () {
+var GOLD = '#D9A441', CREAM = '#F6F1E9', SLATE = '#9CC0CF';
+var COPY = {
+  en: {
+    status: 'Open to remote · Contractor', navWork: 'Work', navLearn: 'Start here', navJourney: 'Journey', navAgent: 'My agent', navCta: 'Get in touch', langLabel: 'Language',
+    eyebrow: '8 years in operations · Now AI',
+    h1a: 'I still lead a team.', h1b: 'Some of them are AI agents.',
+    lede: '8 years leading 24/7 operations at Mercado Livre, Cainiao and Autoglass taught me that every team needs a clear role, rules and feedback. Now I give AI agents the same, and keep people in the loop.',
+    ctaWork: 'See it in action', navMap: 'Map', mapEyebrow: 'See it in action', hookMap: 'This map powers HostMind. See how it works', hookWork: 'Want to build something like this? Start here', panelTitle: 'How I implement', live: 'HostMind · live', panelNote: 'The same cycle behind every project on this page.',
+    workEyebrow: 'Behind the map', workTitle: 'Projects with real results', workLede: 'An AI agent in production with a person in the loop, and a data pipeline that cut losses. Pick one.',
+    inProd: 'In production', hmLede: 'AI guest-messaging agent for a U.S. vacation rental operation. It reuses the team\'s approved Quick Replies when they fit, answers the rest from the company\'s own rules, and hands the conversation to a person when it isn\'t sure.',
+    hmFlow: 'Where automation runs and where AI decides', chatTitle: 'guest messaging · airbnb', chatNote: 'illustrative', chatFoot: 'Names and details are illustrative. The company and its data are anonymized.',
+    mapTitle: 'One component, three businesses', mapLede: 'The same interactive map with only the data swapped: travel time to the parks, sales by store, or SLA by region. Click the pins. Fictional data.',
+    mapPowers: 'What this map powers', jevNote: 'Step in gold = AI confidence check. The flow only acts on its own when it is sure; otherwise a person decides.',
+    problem: 'Problem.', lcProblem: 'More than 200 packages a day were being marked as missing when many were not, inflating losses and daily exposure.',
+    myRole: 'My role.', lcRole: 'Designed and built the pipeline and rolled out the app to the operators.',
+    moreGh: 'More projects on GitHub',
+    learnEyebrow: 'Start here', learnTitle: 'AI, demystified', learnLede: 'A series of short LinkedIn posts for people who work in operations and want to start using AI. One idea per post, no jargon.',
+    jEyebrow: 'Journey', jTitle: 'From operations to implementation', edu: 'Education and certificates', toolbox: 'Toolbox',
+    aEyebrow: 'Ask my agent · under construction', aTitle: 'An agent that answers for me', aLede: 'Still under construction. I\'m building an agent that knows my background, my projects and how I work. Until it\'s ready, the quick commands below already answer.', aBot: 'Vinicius\'s agent', aBadge: 'under construction',
+    cEyebrow: 'Contact', cTitle: 'Got a process that should run itself?', cLede: 'Available for projects and Corp-to-Corp contracts (U.S. company) or as a contractor in Brazil. Open to remote work.', cEmail: 'Send an email', footNote: 'Built with care, in English and Portuguese.'
+  },
+  pt: {
+    status: 'Remoto · PJ', navWork: 'Projetos', navLearn: 'Comece por aqui', navJourney: 'Trajetória', navAgent: 'Meu agente', navCta: 'Fale comigo', langLabel: 'Idioma',
+    eyebrow: '8 anos de operação · Agora IA',
+    h1a: 'Continuo liderando um time.', h1b: 'Agora, parte dele são agentes de IA.',
+    lede: '8 anos liderando operações 24/7 no Mercado Livre, na Cainiao e na Autoglass me ensinaram que todo time precisa de papel claro, regras e feedback. Agora dou o mesmo aos agentes de IA, e mantenho as pessoas no circuito.',
+    ctaWork: 'Veja funcionando', navMap: 'Mapa', mapEyebrow: 'Veja funcionando', hookMap: 'Este mapa alimenta o HostMind. Veja como funciona', hookWork: 'Quer construir algo assim? Comece por aqui', panelTitle: 'Como eu implemento', live: 'HostMind · no ar', panelNote: 'O mesmo ciclo por trás de cada projeto desta página.',
+    workEyebrow: 'Por trás do mapa', workTitle: 'Projetos com resultado real', workLede: 'Um agente de IA em produção com uma pessoa no circuito, e um pipeline de dados que cortou perdas. Escolha um.',
+    inProd: 'Em produção', hmLede: 'Agente de IA que responde hóspedes de uma operação de aluguel por temporada nos EUA. Reaproveita as respostas rápidas aprovadas pelo time quando servem, responde o resto com as regras da própria empresa e passa a conversa para uma pessoa quando não tem certeza.',
+    hmFlow: 'Onde roda automação e onde a IA decide', chatTitle: 'mensagens de hóspedes · airbnb', chatNote: 'ilustrativo', chatFoot: 'Nomes e detalhes são ilustrativos. A empresa e os dados estão anonimizados.',
+    mapTitle: 'Um componente, três negócios', mapLede: 'O mesmo mapa interativo, trocando só os dados: tempo até os parques, vendas por loja ou SLA por região. Clique nos pinos. Dados fictícios.',
+    mapPowers: 'O que este mapa alimenta', jevNote: 'Etapa em dourado = checagem de confiança da IA. O fluxo só age sozinho quando tem certeza; senão, uma pessoa decide.',
+    problem: 'Problema.', lcProblem: 'Mais de 200 pacotes por dia eram marcados como extraviados sem estarem, inflando as perdas e a exposição diária.',
+    myRole: 'Meu papel.', lcRole: 'Desenhei e construí o pipeline e implantei o app com os operadores.',
+    moreGh: 'Mais projetos no GitHub',
+    learnEyebrow: 'Comece por aqui', learnTitle: 'IA sem mistério', learnLede: 'Uma série de posts curtos no LinkedIn para quem trabalha com operação e quer começar a usar IA. Uma ideia por post, sem jargão.',
+    jEyebrow: 'Trajetória', jTitle: 'Da operação à implementação', edu: 'Formação e certificados', toolbox: 'Ferramentas',
+    aEyebrow: 'Pergunte ao meu agente · em construção', aTitle: 'Um agente que responde por mim', aLede: 'Ainda em construção. Estou montando um agente que conhece minha trajetória, meus projetos e como eu trabalho. Enquanto ele não fica pronto, os comandos rápidos abaixo já respondem.', aBot: 'Agente do Vinicius', aBadge: 'em construção',
+    cEyebrow: 'Contato', cTitle: 'Tem um processo que deveria rodar sozinho?', cLede: 'Disponível para projetos e contratos Corp-to-Corp (empresa nos EUA) ou como PJ no Brasil. Aberto a trabalho remoto.', cEmail: 'Mandar um e-mail', footNote: 'Feito com cuidado, em inglês e português.'
+  }
+};
 var CMDS = [
-  { id: 'summary', label: '/summary', a: 'Vinicius is an implementation consultant for AI and workflow automation. He takes processes from mapping to production, backed by 8 years in last-mile operations at Mercado Livre, Cainiao (Alibaba Group) and Autoglass.' },
-  { id: 'projects', label: '/projects', a: 'The highlights are HostMind, an agent that answers guests and knows when to hand off to a human, and Jarvis, a personal multi-agent system. Selected work is on GitHub.' },
-  { id: 'stack', label: '/stack', a: 'n8n, LangChain, RAG, LLMs and Claude Code for AI automation; SQL, Python, BigQuery and Looker Studio for data; APIs and XML/CT-e for integrations; Jira, Scrum and UAT for delivery.' },
-  { id: 'how', label: '/how-he-implements', a: 'Discovery workshops first, then process mapping and requirements. He builds, runs UAT with real users, trains the team and stays through go-live. If a simpler solution delivers the same value, he proposes that first.' },
-  { id: 'hire', label: '/hire', a: 'He works as a contractor through Corp-to-Corp via his U.S. company, or as a contractor in Brazil, fully remote. The best way to reach him is the email at the bottom of the page.' }];
-
+  { id: 'summary', label: '/summary', en: 'Vinicius is an implementation consultant for AI and workflow automation. He takes processes from mapping to production, backed by 8 years in last-mile operations at Mercado Livre, Cainiao (Alibaba Group) and Autoglass.', pt: 'Vinicius é consultor de implementação de IA e automação. Leva processos do mapeamento à produção, com 8 anos de operações de last-mile no Mercado Livre, na Cainiao (Alibaba Group) e na Autoglass.' },
+  { id: 'projects', label: '/projects', en: 'The highlights are HostMind, an agent that answers guests and knows when to hand off to a human; an interactive map that feeds automations; and LostCheck, which cut misclassified packages by 90%.', pt: 'Os destaques são o HostMind, agente que responde hóspedes e sabe quando passar para uma pessoa; um mapa interativo que alimenta automações; e o LostCheck, que cortou em 90% os pacotes marcados errado.' },
+  { id: 'stack', label: '/stack', en: 'n8n, LangChain, RAG, LLMs and Claude Code for AI automation; SQL, Python, BigQuery and Looker Studio for data; APIs and XML/CT-e for integrations; Jira, Scrum and UAT for delivery.', pt: 'n8n, LangChain, RAG, LLMs e Claude Code para automação com IA; SQL, Python, BigQuery e Looker Studio para dados; APIs e XML/CT-e para integrações; Jira, Scrum e UAT para entrega.' },
+  { id: 'how', label: '/how-he-implements', en: 'Discovery workshops first, then process mapping and requirements. He builds, runs UAT with real users, trains the team and stays through go-live. If a simpler solution delivers the same value, he proposes that first.', pt: 'Primeiro workshops de discovery, depois mapeamento do processo e requisitos. Ele constrói, roda UAT com usuários reais, treina o time e acompanha o go-live. Se uma solução mais simples entrega o mesmo valor, ele propõe essa primeiro.' },
+  { id: 'hire', label: '/hire', en: 'He works as a contractor through Corp-to-Corp via his U.S. company, or as a contractor in Brazil, fully remote. The best way to reach him is the email at the bottom of the page.', pt: 'Ele trabalha como contractor via Corp-to-Corp pela empresa dele nos EUA, ou como PJ no Brasil, 100% remoto. O melhor contato é o e-mail no fim da página.' }
+];
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { cmd: 'summary', tab: 'hosp', hmOpen: false, pjOpen: false, jbOpen: false };
-    var self = this;
-    var openFromHash = function () { var h = (window.location.hash || ''); if (h === '#journey' && !self.state.jbOpen) self.setState({ jbOpen: true }); if (h === '#projects' && !self.state.pjOpen) self.setState({ pjOpen: true }); if (h === '#hostmind' && !self.state.hmOpen) self.setState({ hmOpen: true }); };
-    try { window.addEventListener('hashchange', openFromHash); setTimeout(openFromHash, 0); } catch (e) {}
+    var lang = 'en';
+    try { var saved = window.localStorage.getItem('vg-lang'); if (saved === 'pt' || saved === 'en') lang = saved; else if ((navigator.language || '').toLowerCase().indexOf('pt') === 0) lang = 'pt'; } catch (e) {}
+    this.state = { lang: lang, work: 'hm', tab: 'hosp', cmd: 'summary', job: 0 };
   }
+  setLang(l) { try { window.localStorage.setItem('vg-lang', l); } catch (e) {} this.setState({ lang: l }); }
   renderVals() {
-    var self = this;
-    var badgeStyle = function (c, bg) { return 'font-size:12px;font-weight:900;background:' + (bg || '#1C2546') + ';color:' + c + ';border-radius:8px;padding:4px 8px'; };
-    var statusStyle = function (bg, fg) { return 'font-size:12px;font-weight:800;white-space:nowrap;background:' + bg + ';color:' + fg + ';border-radius:999px;padding:3px 10px'; };
-    var JOBS = [
-        { when: 'Aug 2026 – Present', company: 'Master Vacation Homes', logo: 'assets/master-vacation-homes.png', logoBg: '#0A0A0A', logoFit: 'cover', role: 'AI Implementation Consultant (Remote U.S.)', text: 'I lead AI and workflow automation implementations for guest operations, owning the full cycle from process mapping to production. That includes a RAG agent that answers guests and knows when to hand the conversation to the team, and a redesigned lost-and-found process on n8n.', tags: ['n8n', 'LangChain', 'RAG', 'Process mapping'] },
-        { when: 'Jan 2025 – Aug 2026', company: 'Social Solutions', logo: 'assets/social-solutions.png', logoBg: '#FFFFFF', logoFit: 'cover', role: 'Implementation Consultant (Remote)', text: 'Led the implementation of a municipal e-learning platform serving 200,000+ citizens, acting as Product Owner from discovery to delivery. Weekly discovery workshops turned municipal rules into 50+ requirements and 40+ user stories; UAT and load testing validated 100% of them; 14 sprints delivered 100% of the contracted scope on schedule.', tags: ['Discovery', 'Requirements', 'UAT', 'Jira'] },
-        { when: 'Aug 2024 – Jul 2025', company: 'Cainiao (Alibaba Group)', logo: 'assets/cainiao.svg', logoBg: '#0A6CFF', logoFit: 'cover', role: 'Implementation Manager (Remote U.S.)', text: 'Implemented a new U.S. last-mile operation from scratch: routines, controls and internal tools rolled out to the team. A Python and SQL pipeline cut packages misclassified as missing by 90%, and the KPI routines supported 67% volume growth, from 3,000 to 5,000 parcels a day.', tags: ['Python', 'SQL', 'AppSheet', 'Looker Studio'] },
-        { when: 'Jan 2022 – Jun 2024', company: 'Mercado Livre', logo: 'assets/mercado-livre.svg', logoBg: '#FFE600', logoFit: 'contain', role: 'Regional Transportation Coordinator · Joined as Senior Analyst', text: 'Led a 24/7 operation with 40,000+ parcels a day, 8 distribution centers and a 25-person team, and opened 7+ new operations under my management. A dimensional model in BigQuery drove ~US$1.6M in annual savings, and my real-time monitoring tool was built into Mercado Livre\'s platform.', tags: ['BigQuery', 'SQL', 'Python', 'Leadership'] },
-        { when: 'Dec 2018 – Dec 2021', company: 'Autoglass', logo: 'assets/autoglass.png', logoBg: '#FFFFFF', logoFit: 'contain', role: 'Regional Transportation Manager · Joined as Senior Route Planning Analyst', text: 'National operation with 5,000+ deliveries a day. Owned two enterprise TMS implementations end to end, from vendor selection to go-live: carrier XML integration errors down 99%. Cut freight from 7.8% to 5.8% of revenue and saved R$700K+ a month by moving volume to the in-house fleet.', tags: ['TMS', 'APIs', 'SQL', 'Go-live'] }
-      ];
+    var self = this, pt = this.state.lang === 'pt';
+    try { document.documentElement.lang = pt ? 'pt-BR' : 'en'; } catch (e) {}
+    var L = function (en, p) { return pt ? p : en; };
+    var c = pt ? COPY.pt : COPY.en;
+    var pill = function (on) { return 'min-height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:13px;cursor:pointer;' + (on ? 'background:' + GOLD + ';color:#05161A;' : 'background:transparent;color:' + SLATE + ';'); };
+    var tagStyle = function (kind) {
+      var m = kind === 'ai' ? 'background:' + GOLD + ';color:#05161A;' : kind === 'data' ? 'background:transparent;color:' + CREAM + ';border:1px solid #0C7075;' : 'background:#0E4A4F;color:#CFE0E6;';
+      return "font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 9px;white-space:nowrap;" + m;
+    };
+    var stepBox = function (hi) { return 'display:flex;align-items:flex-start;gap:12px;border-radius:14px;padding:12px 14px;background:#05161A;border:1px solid ' + (hi ? GOLD : '#0E4A4F'); };
+    var tagName = function (kind) { return kind === 'ai' ? L('AI', 'IA') : kind === 'data' ? L('Data', 'Dados') : L('Automation', 'Automação'); };
+
+    var WORKS = [
+      { id: 'hm', num: '01', name: 'HostMind', where: L('Hospitality', 'Hospitalidade'), sub: L('AI agent answering guests, with a person in the loop', 'Agente de IA que responde hóspedes, com uma pessoa no circuito'), kpi: L('300+ hours freed / month', '300+ horas livres / mês') },
+      { id: 'lc', num: '02', name: 'LostCheck', where: 'Cainiao', sub: L('Pipeline that finds packages wrongly marked as missing', 'Pipeline que acha pacotes marcados errado como extraviados'), kpi: L('−90% misclassified', '−90% classificados errado') }
+    ];
+    var works = WORKS.map(function (w) {
+      var on = self.state.work === w.id;
+      return Object.assign({}, w, { on: on ? 'true' : 'false', pick: function () { self.setState({ work: w.id }); },
+        style: 'display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font:inherit;border-radius:18px;padding:18px;' + (on ? 'background:#0A3B40;border:1.5px solid ' + GOLD + ';' : 'background:#072E33;border:1.5px solid #0E4A4F;') });
+    });
+
     var TABS = [
-      { id: 'hosp', num: '01', label: 'Hospitality', bg: '#B9FC01', fg: '#070A16', accent: '#D4FF6A',
-        title: 'Answering "how far is the park?"', live: true,
-        desc: 'When a guest asks about distances, HostMind answers with the same drive times shown on this map.',
-        nodes: ['Guest asks how far the parks are', 'Finds the guest\'s home on the map', 'Pulls the drive time to each park', 'Checks the reply before it goes out', 'Sends the times to the guest'], jevAt: 3 },
-      { id: 'sales', num: '02', label: 'Sales', bg: '#4D7BFF', fg: '#070A16', accent: '#8FA8FF',
-        title: 'Discount approval',
-        desc: 'The store numbers on this map feed a flow that decides which discount requests can be approved on their own.',
-        nodes: ['Sales rep requests a discount', 'Rule: up to 10% auto-approved', 'Assesses the justification', 'Approve, ask a manager or deny', 'Logs it in the CRM'], jevAt: 2 },
-      { id: 'ops', num: '03', label: 'Operations', bg: '#F2F4FA', fg: '#070A16', accent: '#DCE4FF',
-        title: 'Pulling a package off a route',
-        desc: 'The routes and SLAs on this map feed a flow that decides when a package should go back to the warehouse.',
-        nodes: ['Package is added to a route', 'Calculates km and detour minutes', 'Rule: over 5 km or 30+ min off route', 'Assesses the delivery context', 'Back to the warehouse or stays on route'], jevAt: 3 }
+      { id: 'hosp', label: L('Hospitality', 'Hospitalidade'), live: true, title: L('Answering "how far is the park?"', 'Respondendo "quão longe fica o parque?"'),
+        nodes: L(['Guest asks how far the parks are', 'Finds the guest\'s home on the map', 'Pulls the drive time to each park', 'Checks the reply before it goes out', 'Sends the times to the guest'], ['Hóspede pergunta a distância dos parques', 'Acha a casa do hóspede no mapa', 'Puxa o tempo de carro até cada parque', 'Confere a resposta antes de enviar', 'Envia os tempos para o hóspede']), jevAt: 3 },
+      { id: 'sales', label: L('Sales', 'Vendas'), title: L('Discount approval', 'Aprovação de desconto'),
+        nodes: L(['Sales rep requests a discount', 'Rule: up to [X]% auto-approved', 'Assesses the justification', 'Approve, ask a manager or deny', 'Logs it in the CRM'], ['Vendedor pede um desconto', 'Regra: até [X]% aprova sozinho', 'Avalia a justificativa', 'Aprova, chama o gestor ou nega', 'Registra no CRM']), jevAt: 2 },
+      { id: 'ops', label: L('Operations', 'Operações'), title: L('Pulling a package off a route', 'Tirando um pacote da rota'),
+        nodes: L(['Package is added to a route', 'Calculates km and detour minutes', 'Rule: over [X] km or 30+ min off route', 'Assesses the delivery context', 'Back to the warehouse or stays on route'], ['Pacote entra numa rota', 'Calcula km e minutos de desvio', 'Regra: mais de [X] km ou 30+ min fora', 'Avalia o contexto da entrega', 'Volta ao armazém ou segue na rota']), jevAt: 3 }
     ];
     var curTab = TABS.filter(function (t) { return t.id === self.state.tab; })[0];
     var tabs = TABS.map(function (t) {
       var on = t.id === self.state.tab;
-      return { num: t.num, label: t.label, on: on ? 'true' : 'false', pick: function () { self.setState({ tab: t.id }); },
-        style: 'min-height:44px;padding:0 18px;border-radius:999px;font-family:Nunito,sans-serif;font-size:15px;font-weight:800;cursor:pointer;' + (on ? 'background:' + t.bg + ';color:' + t.fg + ';border:1px solid ' + t.bg + ';' : 'background:#141B33;color:#F2F4FA;border:1px solid #222C52;') };
+      return { label: t.label, on: on ? 'true' : 'false', pick: function () { self.setState({ tab: t.id }); },
+        style: 'min-height:40px;padding:0 16px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;font-weight:500;cursor:pointer;' + (on ? 'background:' + GOLD + ';color:#05161A;border:1px solid ' + GOLD + ';' : 'background:transparent;color:#CFE0E6;border:1px solid #0C7075;') };
     });
-    var flow = { title: curTab.title, desc: curTab.desc, status: curTab.live ? '● Live in HostMind' : 'Example flow', statusStyle: 'font-size:12px;font-weight:800;border-radius:999px;padding:4px 12px;' + (curTab.live ? 'background:#1A2A10;color:#B9FC01' : 'background:#3A3320;color:#FFC857'), accent: curTab.accent, nodes: curTab.nodes.map(function (n, i) {
-      var jev = curTab.jevAt === i;
-      return { num: String(i + 1), label: n, jev: jev, more: i < curTab.nodes.length - 1,
-        box: 'display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 14px;' + (jev ? 'background:#1A2A10;border:2px solid #FFC857;box-shadow:0 0 0 4px rgba(79,216,240,0.25)' : 'background:#1C2546;border:1px solid #222C52') };
-    }) };
-    var cur = CMDS.filter(function (c) { return c.id === self.state.cmd; })[0];
-    var room = function (bg) { return 'position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-height:170px;padding:36px 10px 14px;box-sizing:border-box;border:3px solid #222C52;border-radius:0;box-shadow:inset 0 -6px 0 rgba(0,0,0,0.06);background:' + bg + ';text-decoration:none;'; };
-    var hmOpen = !!this.state.hmOpen, pjOpen = !!this.state.pjOpen, jbOpen = !!this.state.jbOpen;
+    var flow = { title: curTab.title, status: curTab.live ? L('● Live in HostMind', '● No ar no HostMind') : L('Example flow', 'Fluxo de exemplo'),
+      statusStyle: "font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 10px;" + (curTab.live ? 'background:' + GOLD + ';color:#05161A' : 'border:1px solid #0C7075;color:#CFE0E6'),
+      nodes: curTab.nodes.map(function (n, i) { var j = curTab.jevAt === i; return { num: String(i + 1), label: n, more: i < curTab.nodes.length - 1,
+        box: 'display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 12px;background:#05161A;border:1px solid ' + (j ? GOLD : '#0E4A4F') }; }) };
+
+    var hmSteps = [
+      { kind: 'auto', title: L('Capture the message', 'Captura a mensagem'), text: L('An n8n workflow picks up each new Airbnb guest message and starts the flow.', 'Um workflow no n8n pega cada mensagem nova do Airbnb e inicia o fluxo.') },
+      { kind: 'ai', tag: 'Jev', title: L('Match a Quick Reply', 'Busca uma resposta rápida'), text: L('Jev decides whether an approved Quick Reply already answers it. Match: sent as is. No match: goes to the rules.', 'O Jev decide se uma resposta rápida aprovada já resolve. Se sim, envia como está. Se não, vai para as regras.') },
+      { kind: 'ai', tag: 'RAG', title: L('Consult the memory', 'Consulta a memória'), text: L('LangChain retrieves the relevant rules and the model drafts a reply grounded in them.', 'O LangChain busca as regras certas e o modelo escreve a resposta com base nelas.') },
+      { kind: 'ai', title: L('Score confidence', 'Mede a confiança'), text: L('Money, damage and unclear policies count as sensitive.', 'Dinheiro, danos e políticas pouco claras contam como sensíveis.') },
+      { kind: 'auto', title: L('Send or hand off', 'Envia ou passa adiante'), text: L('High confidence: sent. Low or sensitive: held and flagged for the team.', 'Confiança alta: envia. Baixa ou sensível: segura e avisa o time.') }
+    ].map(function (s, i) { return Object.assign({}, s, { num: String(i + 1), tag: s.tag ? tagName(s.kind) + ' · ' + s.tag : tagName(s.kind), tagStyle: tagStyle(s.kind), box: stepBox(i === 1) }); });
+
+    var bub = function (me) { return 'max-width:86%;border-radius:14px;padding:9px 12px;font-size:14px;line-height:1.45;' + (me ? 'background:#05161A;color:' + CREAM + ';' : 'background:#E9E2D4;color:#05161A;'); };
+    var wrap = function (me) { return 'display:flex;flex-direction:column;gap:3px;align-items:' + (me ? 'flex-end' : 'flex-start'); };
+    var chat = [
+      { me: false, text: L('Hi! What\'s the wifi password?', 'Oi! Qual é a senha do wifi?') },
+      { me: true, text: L('Hi Sarah! The wifi network and password are on the card by the TV and in your check-in instructions. Enjoy your stay!', 'Oi, Sarah! A rede e a senha do wifi estão no cartão ao lado da TV e nas instruções de check-in. Aproveite a estadia!'), meta: L('Jev · Quick Reply · sent', 'Jev · resposta rápida · enviada'), mc: '#5E6E7A' },
+      { me: false, text: L('Our flight lands early. Can we check in at 11am?', 'Nosso voo chega cedo. Dá para fazer check-in às 11h?') },
+      { me: true, text: L('Standard check-in is 4pm because the home is cleaned between stays. We\'ll confirm early check-in on the morning of your arrival.', 'O check-in padrão é às 16h porque a casa é limpa entre estadias. Confirmamos o check-in antecipado na manhã da sua chegada.'), meta: L('RAG · high confidence · sent', 'RAG · confiança alta · enviada'), mc: '#5E6E7A' },
+      { me: false, text: L('Also the pool heater isn\'t working and we paid for it.', 'E o aquecedor da piscina não está funcionando, e nós pagamos por ele.') },
+      { me: true, text: L('Handed to the guest team: a paid amenity that fails can mean a refund, so a person decides.', 'Passado para o time: um item pago que falha pode virar reembolso, então uma pessoa decide.'), meta: L('low confidence · held for team', 'confiança baixa · segurado para o time'), mc: '#B07F22' }
+    ].map(function (m) { return { text: m.text, meta: m.meta || '', metaColor: m.mc || '#5E6E7A', wrap: wrap(m.me), bubble: bub(m.me) }; });
+
+    var lcSteps = [
+      { kind: 'data', title: L('Daily pipeline', 'Pipeline diário'), text: L('Python and SQL with raw, clean and reporting layers.', 'Python e SQL com camadas bruta, tratada e de relatório.') },
+      { kind: 'auto', title: L('Flag exceptions', 'Marca as exceções'), text: L('Rules separate real losses from packages misclassified as missing.', 'Regras separam perda real de pacote marcado errado como extraviado.') },
+      { kind: 'auto', title: L('Investigation app', 'App de investigação'), text: L('An AppSheet app turns the flags into a daily queue for 10 operators.', 'Um app no AppSheet transforma os alertas numa fila diária para 10 operadores.') }
+    ].map(function (s, i) { return Object.assign({}, s, { num: String(i + 1), tag: tagName(s.kind), tagStyle: tagStyle(s.kind), box: stepBox(false) }); });
+
+    var postStyle = function (soon) { return 'display:flex;flex-direction:column;gap:14px;text-decoration:none;border-radius:20px;padding:20px;min-height:360px;box-sizing:border-box;' + (soon ? 'background:#05161A;border:1.5px dashed #0C7075;opacity:0.62;' : 'background:#072E33;border:1.5px solid #0E4A4F;'); };
+    var LI = 'https://www.linkedin.com/in/viniciusgavaa';
+    var posts = [
+      { num: 'POST 01', tag: L('live', 'no ar'), href: 'https://www.linkedin.com/feed/update/urn:li:activity:7525218036639866880/', title: L('One map, endless possibilities.', 'Um mapa, infinitas possibilidades.'), text: L('Why drawing a process makes it obvious, and how one map turned into an AI agent and a whole new process.', 'Por que desenhar um processo deixa tudo mais claro, e como um mapa virou um agente de IA e um processo novo.'), art: '● Magic Kingdom   12 min\n● Epcot            9 min\n● Universal       21 min\n✈ MCO             24 min', soon: false },
+      { num: 'POST 02', tag: L('coming Nov 17', 'em breve · 17 nov'), href: LI, title: L('An army of AI agents? It\'s a bunch of folders.', 'Um exército de agentes de IA? É um monte de pastas.'), text: L('Each agent is a folder with four text files: context, instructions, rules and examples. That\'s your first agent.', 'Cada agente é uma pasta com quatro arquivos de texto: contexto, instruções, regras e exemplos. Pronto, seu primeiro agente.'), art: 'agentes/\n└ coordenador/\n   ├ contexto.md\n   ├ instrucoes.md\n   ├ regras.md\n   └ exemplos.md', soon: true },
+      { num: 'POST 03', tag: L('coming Nov 24', 'em breve · 24 nov'), href: LI, title: L('The agent is the cook. The skill is the recipe.', 'O agente é o cozinheiro. A skill é a receita.'), text: L('The agent reads only the titles and opens the right recipe when needed. Then you test, adjust and test again.', 'O agente só lê os títulos e abre a receita certa na hora. Depois é testar, ajustar e testar de novo.'), art: 'skills/\n└ reagendar-entrega/\n   └ SKILL.md\n      receita · quando fazer\n      modo de preparo', soon: true }
+    ].map(function (p) { return Object.assign({}, p, { style: postStyle(p.soon), artOp: '1', ctaColor: p.soon ? SLATE : GOLD, cta: p.soon ? L('Follow on LinkedIn to get it ↗', 'Me siga no LinkedIn para receber ↗') : L('Read on LinkedIn ↗', 'Ler no LinkedIn ↗') }); });
+
+    var JOBS = [
+      { when: L('Aug 2026 – Present', 'ago 2026 – atual'), company: 'Master Vacation Homes', logo: 'assets/master-vacation-homes.png', logoBg: '#0A0A0A', logoFit: 'cover', role: L('AI Implementation Consultant (Remote U.S.)', 'Consultor de Implementação de IA (remoto, EUA)'), text: L('I lead AI and workflow automation implementations for guest operations, owning the full cycle from process mapping to production. That includes a RAG agent that answers guests and knows when to hand the conversation to the team, and a redesigned lost-and-found process on n8n.', 'Lidero implementações de IA e automação para a operação de hóspedes, do mapeamento do processo à produção. Isso inclui um agente com RAG que responde hóspedes e sabe quando passar a conversa para o time, e o processo de achados e perdidos redesenhado no n8n.') },
+      { when: L('Jan 2025 – Aug 2026', 'jan 2025 – ago 2026'), company: 'Social Solutions', logo: 'assets/social-solutions.png', logoBg: '#FFFFFF', logoFit: 'cover', role: L('Implementation Consultant (Remote)', 'Consultor de Implementação (remoto)'), text: L('Led the implementation of a municipal e-learning platform serving 200,000+ citizens, as Product Owner from discovery to delivery: 50+ requirements, 40+ user stories, 100% validated in UAT and 14 sprints delivered on schedule.', 'Liderei a implementação de uma plataforma de ensino municipal para mais de 200 mil cidadãos, como Product Owner do discovery à entrega: 50+ requisitos, 40+ histórias de usuário, 100% validadas em UAT e 14 sprints entregues no prazo.') },
+      { when: L('Aug 2024 – Jul 2025', 'ago 2024 – jul 2025'), company: 'Cainiao (Alibaba Group)', logo: 'assets/cainiao.svg', logoBg: '#0A6CFF', logoFit: 'cover', role: L('Implementation Manager (Remote U.S.)', 'Gerente de Implementação (remoto, EUA)'), text: L('Implemented a new U.S. last-mile operation from scratch. A Python and SQL pipeline cut packages misclassified as missing by 90%, and the KPI routines supported 67% volume growth, from 3,000 to 5,000 parcels a day.', 'Implantei do zero uma operação de last-mile nos EUA. Um pipeline em Python e SQL cortou em 90% os pacotes marcados errado como extraviados, e as rotinas de KPI sustentaram 67% de crescimento, de 3 mil para 5 mil pacotes por dia.') },
+      { when: L('Jan 2022 – Jun 2024', 'jan 2022 – jun 2024'), company: 'Mercado Livre', logo: 'assets/mercado-livre.svg', logoBg: '#FFE600', logoFit: 'contain', role: L('Regional Transportation Coordinator', 'Coordenador Regional de Transportes'), text: L('Led a 24/7 operation with 40,000+ parcels a day, 8 distribution centers and a 25-person team, and opened 7+ new operations. A dimensional model in BigQuery drove ~US$1.6M in annual savings.', 'Liderei uma operação 24/7 com mais de 40 mil pacotes por dia, 8 centros de distribuição e 25 pessoas, e abri mais de 7 operações novas. Um modelo dimensional no BigQuery gerou cerca de US$1,6M de economia por ano.') },
+      { when: L('Dec 2018 – Dec 2021', 'dez 2018 – dez 2021'), company: 'Autoglass', logo: 'assets/autoglass.png', logoBg: '#FFFFFF', logoFit: 'contain', role: L('Regional Transportation Manager', 'Gerente Regional de Transportes'), text: L('National operation with 5,000+ deliveries a day. Owned two TMS implementations end to end: carrier XML integration errors down 99%, freight cut from 7.8% to 5.8% of revenue.', 'Operação nacional com mais de 5 mil entregas por dia. Conduzi duas implantações de TMS de ponta a ponta: erros de integração de XML com transportadoras caíram 99% e o frete caiu de 7,8% para 5,8% da receita.') }
+    ];
+    var jobs = JOBS.map(function (j, i) {
+      var open = self.state.job === i;
+      return Object.assign({}, j, { isOpen: open, open: open ? 'true' : 'false', icon: open ? '−' : '+', pick: function () { self.setState({ job: open ? -1 : i }); },
+        style: 'display:flex;align-items:flex-start;gap:16px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:' + (open ? '#072E33' : 'transparent') + ';border:0;border-bottom:1px solid #0E4A4F;border-radius:' + (open ? '14px' : '0') + ';padding:16px 14px' });
+    });
+
+    var cur = CMDS.filter(function (x) { return x.id === self.state.cmd; })[0];
     return {
-      hmOpen: hmOpen, hmExpanded: hmOpen ? 'true' : 'false', hmGap: hmOpen ? '16px' : '0',
-      hmLabel: hmOpen ? 'Hide how HostMind works' : 'See how HostMind works',
-      hmIcon: hmOpen ? '▲ CLOSE' : '▼ OPEN',
-      pjOpen: pjOpen, pjExpanded: pjOpen ? 'true' : 'false', pjGap: pjOpen ? '16px' : '0',
-      pjLabel: pjOpen ? 'Hide all 6 projects' : 'See all 6 projects',
-      pjIcon: pjOpen ? '▲ CLOSE' : '▼ OPEN',
-      jbOpen: jbOpen, jbExpanded: jbOpen ? 'true' : 'false', jbGap: jbOpen ? '32px' : '0',
-      jbLabel: jbOpen ? 'Hide my experience' : 'See my experience',
-      jbIcon: jbOpen ? '▲ CLOSE' : '▼ OPEN',
-      jbToggle: function () { self.setState({ jbOpen: !self.state.jbOpen }); },
-      pjToggle: function () { self.setState({ pjOpen: !self.state.pjOpen }); },
-      hmToggle: function () { self.setState({ hmOpen: !self.state.hmOpen }); },
-      rooms: [
-        { href: '#showcase', label: 'Showcase', hint: 'Interactive maps', badge: 'M', color: '#D4FF6A', style: room('#1A2350'), wip: false, hatOp: '0', antOp: '1', bobCls: '' },
-        { href: '#projects', label: 'Projects', hint: "What I've built", badge: '{}', color: '#B9FC01', style: room('#1A2A10'), wip: false, hatOp: '0', antOp: '1', bobCls: '' },
-        { href: '#journey', label: 'Journey', hint: 'My resume', badge: 'CV', color: '#FFC857', style: room('#1A2350'), wip: false, hatOp: '0', antOp: '1', bobCls: '' },
-        { href: '#agent', label: 'Front desk', hint: 'Agent in training', badge: 'V', color: '#B9FC01', style: room('#1A2A10') + 'overflow:hidden;', wip: true, hatOp: '1', antOp: '0', bobCls: 'bob' }
+      c: c, isEn: !pt,
+      enOn: pt ? 'false' : 'true', ptOn: pt ? 'true' : 'false', enStyle: pill(!pt), ptStyle: pill(pt),
+      setEn: function () { self.setLang('en'); }, setPt: function () { self.setLang('pt'); },
+      pipe: [
+        { n: '01', title: L('Map the process', 'Mapear o processo'), text: L('Discovery with the people who run it', 'Discovery com quem faz o processo'), tag: L('discovery', 'discovery'), dot: CREAM },
+        { n: '02', title: L('Automate the rules', 'Automatizar as regras'), text: L('Fixed steps in n8n, easy to audit', 'Passos fixos no n8n, fáceis de auditar'), tag: 'n8n', dot: CREAM },
+        { n: '03', title: L('Add AI where it decides', 'Pôr IA onde ela decide'), text: L('RAG and a confidence check', 'RAG e checagem de confiança'), tag: 'RAG · LLM', dot: GOLD },
+        { n: '04', title: L('Go live with the team', 'Entrar no ar com o time'), text: L('UAT, training and iteration', 'UAT, treinamento e ajustes'), tag: 'go-live', dot: CREAM }
       ],
-      jobs: JOBS, curJobs: JOBS.slice(0, 1), pastJobs: JOBS.slice(1),
-      projects: [
-        { name: 'HostMind', sub: 'AI guest-messaging agent', badge: 'AI', status: 'In production', text: 'AI guest-messaging agent: reuses approved Quick Replies, answers the rest from company rules with RAG, and hands off to a person when it isn\'t sure.', stack: 'n8n · Jev · LangChain · RAG', isLink: true, href: '#hostmind', linkLabel: 'Read the full case study ↑', hasCase: false, dotStyle: badgeStyle('#DCE4FF', '#0131CD'), statusStyle: statusStyle('#1A2A10', '#B9FC01') },
-        { name: 'ClaimTrack', sub: 'Lost-and-found case system', badge: 'Automation', status: 'In production', text: 'Lost-and-found process redesigned on n8n workflows to be clear and less bureaucratic, growing shipping-fee revenue by 80% and raising team adherence.', stack: 'n8n · JavaScript · Google APIs · database', isLink: false, hasCase: true, dotStyle: badgeStyle('#FFC857'), statusStyle: statusStyle('#1A2A10', '#B9FC01'),
-          where: 'Vacation rental operation · internal project',
-          problem: 'Items left by guests were handled loosely and by hand: no single case record, no clear owner at each step, and little control over shipping and payment.',
-          steps: [
-            { kind: 'auto', title: 'Open the case', text: 'A cleaner or a guest report creates one case, with the property manager and the default office filled in from the home.' },
-            { kind: 'auto', title: 'Route each step', text: 'Every status change notifies the next owner: found, in transit to the office, in inventory, awaiting payment.' },
-            { kind: 'ai', title: 'Cause analysis', text: 'AI reads the case and helps the team understand why items are being left behind.' },
-            { kind: 'auto', title: 'Ship and close', text: 'Packaging, freight quote and a 30-day payment window, then the tracking number is checked before the case closes.' }
-          ],
-          results: [ { value: '+80%', label: 'shipping-fee revenue' }, { value: '1', label: 'case record from report to delivery' } ],
-          role: 'Mapped the process, set the business rules and built the workflows.' },
-        { name: 'Jarvis', sub: 'Personal multi-agent system', badge: 'AI', status: 'In progress', text: 'My personal team of agents: a coordinator that routes each request to the right specialist.', stack: 'Python · multi-agent', isLink: false, hasCase: true, dotStyle: badgeStyle('#DCE4FF', '#0131CD'), statusStyle: statusStyle('#3A3320', '#FFC857'),
-          where: 'Personal project · built by hand to learn',
-          problem: 'I wanted to understand multi-agent systems by building one myself, line by line, instead of only using ready-made tools.',
-          steps: [
-            { kind: 'ai', title: 'Coordinator', text: 'Reads each request and decides which specialist agent should handle it.' },
-            { kind: 'ai', title: 'Specialists', text: 'Each agent lives in its own folder with its own subagents and tools.' },
-            { kind: 'ai', title: 'Daily brief', text: 'Next up: one agent that consolidates email updates, what needs attention and news on chosen topics.' }
-          ],
-          results: [ { value: '8', label: 'agents' }, { value: '30', label: 'subagents' } ],
-          role: 'Architecture, code and the visual office where each agent has its own room.' },
-        { name: 'LostCheck', sub: 'Missing package investigation', badge: 'Automation', status: 'Cainiao · 2024–25', text: 'Daily routine that cross-checks tracking data, flags packages wrongly marked as missing and builds an investigation queue for operators.', stack: 'Python · SQL · AppSheet', isLink: false, hasCase: true, dotStyle: badgeStyle('#FFC857'), statusStyle: statusStyle('#0131CD', '#DCE4FF'),
-          where: 'New U.S. last-mile operation · Cainiao (Alibaba Group)',
-          problem: 'More than 200 packages a day were being marked as missing when many were not, inflating losses and daily exposure.',
-          steps: [
-            { kind: 'data', title: 'Daily pipeline', text: 'Python and SQL with raw, clean and reporting layers.' },
-            { kind: 'auto', title: 'Flag exceptions', text: 'Rules separate real losses from packages misclassified as missing.' },
-            { kind: 'auto', title: 'Investigation app', text: 'An AppSheet app turns the flags into a daily queue for 10 operators.' }
-          ],
-          results: [ { value: '−90%', label: 'misclassified (200+ to under 20 a day)' }, { value: '−22%', label: 'losses' }, { value: 'US$3,600+', label: 'less daily exposure' } ],
-          role: 'Designed and built the pipeline and rolled out the app to the operators.' },
-        { name: 'LiveRoute', sub: 'Real-time last-mile monitor', badge: 'Data', status: 'Mercado Livre · 2022', text: 'Merges system exports with the company database into a monitoring tool refreshed every minute.', stack: 'Python · SQL · BigQuery · Looker Studio', isLink: false, hasCase: true, dotStyle: badgeStyle('#4D7BFF'), statusStyle: statusStyle('#0131CD', '#DCE4FF'),
-          where: 'Regional last-mile operation · Mercado Livre',
-          problem: 'Operational data arrived with a 2-hour delay, so the team reacted to problems after they had already grown.',
-          steps: [
-            { kind: 'data', title: 'Merge the sources', text: 'A Python pipeline joins system exports with the company database.' },
-            { kind: 'data', title: 'Model in BigQuery', text: 'SQL models combine 4 operational sources, including deliveries and customer complaints.' },
-            { kind: 'auto', title: 'Live monitor', text: 'A regional dashboard refreshed every minute for the team and directors.' }
-          ],
-          results: [ { value: '2 h → 1 min', label: 'data latency' }, { value: '~200', label: 'people using it' } ],
-          role: 'Built it as part of a three-person founding team. Engineering later embedded it into the core platform.' },
-        { name: 'HubMap', sub: 'Last-mile dimensional model', badge: 'Data', status: 'Mercado Livre · 2022–24', text: 'Dimensional model of orders, parcels and operational losses that guided where distribution centers should be and which carriers to bring in.', stack: 'SQL · BigQuery · Looker Studio', isLink: false, hasCase: true, dotStyle: badgeStyle('#4D7BFF'), statusStyle: statusStyle('#0131CD', '#DCE4FF'),
-          where: 'Regional last-mile operation · Mercado Livre',
-          problem: 'Raw transactional data could not answer the big questions: where to place distribution centers and which carriers to negotiate with.',
-          steps: [
-            { kind: 'data', title: 'Dimensional model', text: 'BigQuery tables for orders, parcels and operational losses.' },
-            { kind: 'data', title: 'Dashboards', text: 'Looker Studio views that turned the model into decisions.' },
-            { kind: 'auto', title: 'Act on it', text: 'Distribution centers restructured and new carriers negotiated and onboarded.' }
-          ],
-          results: [ { value: '~US$1.6M', label: 'annual savings' }, { value: '−9%', label: 'shipping cost per order' } ],
-          role: 'Designed and built the model while leading the regional operation.' }
-      ].map(function (p) {
-        p.stackList = (p.stack || '').split(' · ');
-        p.onLink = function () { if (p.href === '#hostmind' && !self.state.hmOpen) self.setState({ hmOpen: true }); };
-        if (p.steps) p.steps = p.steps.map(function (s, i) {
-          var c = s.kind === 'ai' ? ['#0131CD', '#DCE4FF', 'AI'] : s.kind === 'data' ? ['#1A2A10', '#B9FC01', 'Data'] : ['#1C2546', '#D9DEEC', 'Automation'];
-          return Object.assign({}, s, { n: String(i + 1), tag: c[2], tagStyle: "font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;border-radius:999px;padding:2px 8px;white-space:nowrap;background:" + c[0] + ';color:' + c[1] });
-        });
-        return p;
-      }),
-      cmds: CMDS.map(function (c) {
-        var on = c.id === self.state.cmd;
-        return { label: c.label, pick: function () { self.setState({ cmd: c.id }); }, style: 'min-height:40px;padding:0 14px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:13px;cursor:pointer;' + (on ? 'background:#0131CD;color:#FFFFFF;border:1px solid #222C52;' : 'background:#141B33;color:#F2F4FA;border:1px solid #222C52;') };
-      }),
+      stats: [
+        { v: 'US$3M+', l: L('in annual savings from logistics projects I led', 'de economia anual em projetos de logística que liderei') },
+        { v: '7+', l: L('new operations launched at Mercado Livre and Cainiao', 'operações novas abertas no Mercado Livre e na Cainiao') },
+        { v: L('8 yrs', '8 anos'), l: L('in last-mile and transportation operations', 'em operações de last-mile e transporte') },
+        { v: '300+', l: L('team hours freed per month by HostMind', 'horas do time liberadas por mês com o HostMind') }
+      ],
+      works: works, isHm: this.state.work === 'hm', isMap: this.state.work === 'map', isLc: this.state.work === 'lc',
       hmMetrics: [
-        { value: '1,200+', label: 'guest chats answered per day' },
-        { value: '300+', label: 'team hours freed per month' },
-        { value: '12', label: 'people on the guest team supported' },
-        { value: '7', label: 'n8n workflows in production' }
+        { v: '1,200+', l: L('guest chats answered per day', 'conversas respondidas por dia') },
+        { v: '300+', l: L('team hours freed per month', 'horas do time liberadas por mês') },
+        { v: '12', l: L('people on the guest team supported', 'pessoas do time apoiadas') },
+        { v: '7', l: L('n8n workflows in production', 'workflows n8n em produção') }
       ],
-      hmSteps: [
-        { num: '1', kind: 'auto', title: 'Capture the message', text: 'An n8n workflow picks up each new Airbnb guest message and starts the flow.' },
-        { num: '2', kind: 'ai', tag: 'AI · Jev', title: 'Match a Quick Reply', text: 'Jev decides whether one of the team\'s approved Quick Replies already answers the question.', branch: true, yesLabel: 'Match:', yes: 'the approved reply is sent as is.', noLabel: 'No match:', no: 'goes to the company rules.' },
-        { num: '3', kind: 'ai', tag: 'AI · RAG', title: 'Consult the memory', text: 'LangChain retrieves the relevant rules and the model drafts a reply grounded in them.' },
-        { num: '4', kind: 'ai', title: 'Score confidence', text: 'The model rates how sure it is. Money, damage and unclear policies count as sensitive.' },
-        { num: '5', kind: 'auto', title: 'Send or hand off', text: 'A fixed rule decides the outcome, so behavior is predictable and easy to audit.', branch: true, yesLabel: 'High confidence:', yes: 'sent to the guest.', noLabel: 'Low or sensitive:', no: 'held and flagged for the team.' }
-      ].map(function (s) {
-        var ai = s.kind === 'ai';
-        return Object.assign({ tag: ai ? 'AI' : 'Automation', branch: false }, s, {
-          color: ai ? '#B9FC01' : '#4A5D8A',
-          tagStyle: "font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;border-radius:999px;padding:3px 9px;" + (ai ? 'background:#0131CD;color:#DCE4FF' : 'background:#1C2546;color:#D9DEEC'),
-          box: 'display:flex;flex-direction:column;gap:8px;border-radius:14px;padding:14px;' + (s.num === '2' ? 'background:#1C2546;border:2px solid #B9FC01' : 'background:#1C2546;border:1px solid #222C52')
-        });
-      }),
-      hmMemory: [
-        { tag: 'Quick Replies', title: 'Approved answers', text: "The team's standard replies for recurring questions, reused word for word when they fit." },
-        { tag: 'Policies', title: 'Company rules', text: 'Documents in Google Drive, such as the compensation guide and the cleaning rates.' },
-        { tag: 'Database', title: 'Structured data', text: 'Company records the agent looks up instead of guessing.' }
+      hmSteps: hmSteps, chat: chat,
+      tabs: tabs, flow: flow, isHosp: this.state.tab === 'hosp', isSales: this.state.tab === 'sales', isOps: this.state.tab === 'ops',
+      lcSteps: lcSteps,
+      lcResults: [
+        { v: '−90%', l: L('misclassified packages (200+ to under 20 a day)', 'pacotes marcados errado (de 200+ para menos de 20 por dia)') },
+        { v: '−22%', l: L('losses', 'perdas') },
+        { v: 'US$3,600+', l: L('less daily exposure', 'a menos de exposição por dia') }
       ],
-      hmHow: [
-        { n: '01', title: 'Map', text: 'What guests ask and the rule behind each answer.' },
-        { n: '02', title: 'Build memory', text: 'Quick Replies, compensation guide, cleaning rates, then the rest.' },
-        { n: '03', title: 'Test first', text: 'Real guest questions reviewed against policy before automating.' },
-        { n: '04', title: 'Go live', text: 'n8n workflows with a confidence threshold.' },
-        { n: '05', title: 'Iterate', text: 'Rules and prompts tuned from team feedback.' }
+      posts: posts, jobs: jobs,
+      edu: [
+        { y: '2026', t: 'AI Engineer Core Track', s: 'Ed Donner' },
+        { y: '2022', t: L('Postgraduate in Logistics and Supply Chain Management Engineering', 'Pós-graduação em Engenharia de Gestão Logística e Supply Chain'), s: 'PUCPR' },
+        { y: '2018', t: L('B.Sc. in Civil Engineering', 'Bacharelado em Engenharia Civil'), s: L('Vila Velha University', 'Universidade Vila Velha') },
+        { y: '2016', t: L('Technologist in Logistics', 'Tecnólogo em Logística'), s: 'IFES' }
       ],
-      tabs: tabs, flow: flow,
-      isHosp: self.state.tab === 'hosp', isSales: self.state.tab === 'sales', isOps: self.state.tab === 'ops',
-      askText: cur.label,
-      answerText: cur.a,
-      skills: ['n8n', 'LangChain', 'RAG', 'LLMs', 'Prompt engineering', 'Claude Code', 'APIs', 'Python', 'SQL', 'BigQuery', 'Looker Studio', 'Power BI', 'Discovery workshops', 'Requirements gathering', 'Process mapping', 'UAT', 'User training', 'Go-live', 'Change management', 'Jira', 'Scrum', 'TMS · ERP · WMS', 'Lean Six Sigma Green Belt']
+      skills: ['n8n', 'LangChain', 'RAG', 'LLMs', 'Prompt engineering', 'Claude Code', 'APIs', 'Python', 'SQL', 'BigQuery', 'Looker Studio', 'Power BI', L('Discovery workshops', 'Workshops de discovery'), L('Process mapping', 'Mapeamento de processos'), 'UAT', 'Go-live', 'Jira', 'Scrum', 'TMS · ERP · WMS', 'Lean Six Sigma Green Belt'],
+      roadmap: [
+        { icon: '✓', color: GOLD, t: L('Knowledge base with my background and projects', 'Base de conhecimento com minha trajetória e projetos') },
+        { icon: '✓', color: GOLD, t: L('Quick commands', 'Comandos rápidos') },
+        { icon: '◐', color: CREAM, t: L('Free-form chat with RAG · in progress', 'Chat livre com RAG · em andamento') },
+        { icon: '○', color: SLATE, t: L('/skill.md for other agents to read · coming soon', '/skill.md para outros agentes lerem · em breve') }
+      ],
+      askText: cur.label, answerText: pt ? cur.pt : cur.en,
+      cmds: CMDS.map(function (x) { var on = x.id === self.state.cmd; return { label: x.label, pick: function () { self.setState({ cmd: x.id }); },
+        style: 'min-height:40px;padding:0 14px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:13px;cursor:pointer;' + (on ? 'background:' + GOLD + ';color:#05161A;border:1px solid ' + GOLD + ';' : 'background:transparent;color:#CFE0E6;border:1px solid #0C7075;') }; })
     };
   }
 }
@@ -228,10 +244,10 @@ class Component extends DCLogic {
   renderVals() {
     const sel = this.state.sel;
     const P = PROPS[sel];
-    const mins = (p, d) => Math.round(Math.hypot(d.x - p.x, d.y - p.y) * (d.kind === 'air' ? 0.055 : 0.055)) + 5;
+    const mins = (p, d) => Math.round(Math.hypot(d.x - p.x, d.y - p.y) * 0.055) + 5;
     const routes = DEST.map((d, i) => ({
       d: curve(P.x, P.y, d.x, d.y, d.kind === 'air' ? -0.12 : (i % 2 ? 0.14 : -0.1)),
-      color: d.kind === 'air' ? '#FFFFFF' : '#D4FF6A',
+      color: d.kind === 'air' ? '#F6F1E9' : '#E8C373',
       dash: d.kind === 'air' ? '7 7' : 'none'
     }));
     const dests = DEST.map((d) => {
@@ -248,8 +264,8 @@ class Component extends DCLogic {
     const pins = PROPS.map((p, i) => ({
       name: p.name, left: (p.x / 10) + '%', top: (p.y / 6.4) + '%',
       size: i === sel ? '16px' : (p.hub ? '14px' : '11px'),
-      fill: i === sel ? '#FFFFFF' : (p.hub ? '#D4FF6A' : '#B9FC01'),
-      glow: i === sel ? '0 0 0 4px rgba(185,252,1,0.45), 0 0 22px #B9FC01' : '0 0 10px rgba(185,252,1,0.8)',
+      fill: i === sel ? '#F6F1E9' : (p.hub ? '#E8C373' : '#D9A441'),
+      glow: i === sel ? '0 0 0 4px rgba(217,164,65,0.45), 0 0 18px rgba(217,164,65,0.6)' : '0 0 8px rgba(217,164,65,0.5)',
       pick: () => this.setState({ sel: i, q: '' })
     }));
     const q = (this.state.q || '').toLowerCase();
@@ -321,7 +337,7 @@ class Component extends DCLogic {
     const top = STORES.map((s, i) => ({
       name: s.name, sales: s.sales, salesLabel: money(s.sales),
       bar: Math.round(100 * s.sales / max) + '%',
-      rowBg: i === sel ? '#141B33' : 'transparent',
+      rowBg: i === sel ? '#072E33' : 'transparent',
       pick: () => this.setState({ sel: i })
     })).sort((a, b) => b.sales - a.sales).slice(0, 3);
     const tSales = STORES.reduce((a, s) => a + s.sales, 0);
@@ -345,7 +361,7 @@ class Component extends DCLogic {
       sel: {
         name: S.name, dist: dist,
         growth: (S.growth > 0 ? '+' : '') + S.growth + '%',
-        growthColor: S.growth >= 0 ? '#B9FC01' : '#FFC857'
+        growthColor: S.growth >= 0 ? '#E8C373' : '#F0997B'
       },
       routes: routes, pins: pins, top: top, kpis: kpis, cardRows: cardRows
     };
@@ -397,7 +413,7 @@ class Component extends DCLogic {
     });
     const pins = REGIONS.map((r, i) => ({
       name: r.name, otif: r.otif, color: colorOf(r),
-      fill: i === sel ? colorOf(r) : '#070A16',
+      fill: i === sel ? colorOf(r) : '#030F12',
       left: (r.x / 10) + '%', top: (r.y / 6.4) + '%',
       size: i === sel ? '18px' : '12px',
       lx: r.side === 'right' ? '34px' : 'auto', rx: r.side === 'left' ? '34px' : 'auto',
