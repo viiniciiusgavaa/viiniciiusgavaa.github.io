@@ -2,7 +2,7 @@ DC.register('Main', (function () {
 var GOLD = '#D9A441', CREAM = '#F6F1E9', SLATE = '#9CC0CF';
 var COPY = {
   en: {
-    status: 'Open to remote · Contractor', navWork: 'Work', navLearn: 'Start here', navJourney: 'Journey', navAgent: 'My agent', navCta: 'Get in touch', langLabel: 'Language',
+    status: 'Open to remote · Contractor', photoTag: 'Vitória, ES · Remote', navWork: 'Work', navLearn: 'Start here', navJourney: 'Journey', navAgent: 'My agent', navCta: 'Get in touch', langLabel: 'Language',
     eyebrow: '8 years in operations · Now AI',
     h1a: 'I still lead a team.', h1b: 'Some of them are AI agents.',
     lede: '8 years leading 24/7 operations at Mercado Livre, Cainiao and Autoglass taught me that every team needs a clear role, rules and feedback. Now I give AI agents the same, and keep people in the loop.',
@@ -21,7 +21,7 @@ var COPY = {
     cEyebrow: 'Contact', cTitle: 'Got a process that should run itself?', cLede: 'Available for projects and Corp-to-Corp contracts (U.S. company) or as a contractor in Brazil. Open to remote work.', cEmail: 'Send an email', footNote: 'Built with care, in English and Portuguese.'
   },
   pt: {
-    status: 'Remoto · PJ', navWork: 'Projetos', navLearn: 'Comece por aqui', navJourney: 'Trajetória', navAgent: 'Meu agente', navCta: 'Fale comigo', langLabel: 'Idioma',
+    status: 'Remoto · PJ', photoTag: 'Vitória, ES · Remoto', navWork: 'Projetos', navLearn: 'Comece por aqui', navJourney: 'Trajetória', navAgent: 'Meu agente', navCta: 'Fale comigo', langLabel: 'Idioma',
     eyebrow: '8 anos de operação · Agora IA',
     h1a: 'Continuo liderando um time.', h1b: 'Agora, parte dele são agentes de IA.',
     lede: '8 anos liderando operações 24/7 no Mercado Livre, na Cainiao e na Autoglass me ensinaram que todo time precisa de papel claro, regras e feedback. Agora dou o mesmo aos agentes de IA, e mantenho as pessoas no circuito.',
