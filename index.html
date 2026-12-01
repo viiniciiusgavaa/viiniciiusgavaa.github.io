@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="theme-color" content="#071533">
+<meta name="theme-color" content="#050818">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -27,29 +27,29 @@
 </head>
 <body>
 <div id="app"></div>
-<noscript><p style="font-family:sans-serif;color:#EAF6FF;background:#071533;padding:24px">This site needs JavaScript. You can find me on <a href="https://www.linkedin.com/in/viniciusgavaa" style="color:#5BAFF9">LinkedIn</a>.</p></noscript>
+<noscript><p style="font-family:sans-serif;color:#FFFFFF;background:#050818;padding:24px">This site needs JavaScript. You can find me on <a href="https://www.linkedin.com/in/viniciusgavaa" style="color:#4A6BFF">LinkedIn</a>.</p></noscript>
 <template id="tpl-Main">
-<div style="background: #071533; color: #EAF6FF; font-family: Inter, system-ui, sans-serif">
+<div style="background: #050818; color: #FFFFFF; font-family: Inter, system-ui, sans-serif">
 
-<nav style="position: sticky; top: 0; z-index: 60; background: rgba(7,21,51,0.92); border-bottom: 1px solid #16386B">
+<nav style="position: sticky; top: 0; z-index: 60; background: rgba(5,8,24,0.92); border-bottom: 1px solid #232C5E">
 <div style="max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
-<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #EAF6FF">
-<span style="width: 40px; height: 40px; border-radius: 10px; background: #5BAFF9; color: #071533; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center">VG</span>
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF">
+<span style="width: 40px; height: 40px; border-radius: 10px; background: #4A6BFF; color: #050818; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center">VG</span>
 <span style="display: flex; flex-direction: column; line-height: 1.2">
 <span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Vinicius Gava</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9CBEF; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5BAFF9"></span>{{c.status}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA6D6; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #4A6BFF"></span>{{c.status}}</span>
 </span>
 </a>
 <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap">
-<a class="nl" href="#showcase" style="padding: 10px 10px; font-size: 15px; font-weight: 500; color: #DCEEFF; text-decoration: none">{{c.navMap}}</a>
-<a class="nl" href="#work" style="padding: 10px 10px; font-size: 15px; font-weight: 500; color: #DCEEFF; text-decoration: none">{{c.navWork}}</a>
-<a class="nl" href="#learn" style="padding: 10px 10px; font-size: 15px; font-weight: 500; color: #DCEEFF; text-decoration: none">{{c.navLearn}}</a>
-<a class="nl" href="#journey" style="padding: 10px 10px; font-size: 15px; font-weight: 500; color: #DCEEFF; text-decoration: none">{{c.navJourney}}</a>
-<div role="group" aria-label="{{c.langLabel}}" style="display: flex; margin-left: 6px; border: 1px solid #16386B; border-radius: 999px; padding: 3px">
+<a class="nl" href="#showcase" style="padding: 10px 10px; font-size: 15px; font-weight: 500; color: #E8ECFF; text-decoration: none">{{c.navMap}}</a>
+<a class="nl" href="#work" style="padding: 10px 10px; font-size: 15px; font-weight: 500; color: #E8ECFF; text-decoration: none">{{c.navWork}}</a>
+<a class="nl" href="#learn" style="padding: 10px 10px; font-size: 15px; font-weight: 500; color: #E8ECFF; text-decoration: none">{{c.navLearn}}</a>
+<a class="nl" href="#journey" style="padding: 10px 10px; font-size: 15px; font-weight: 500; color: #E8ECFF; text-decoration: none">{{c.navJourney}}</a>
+<div role="group" aria-label="{{c.langLabel}}" style="display: flex; margin-left: 6px; border: 1px solid #232C5E; border-radius: 999px; padding: 3px">
 <button type="button" onClick="{{setEn}}" aria-pressed="{{enOn}}" style="{{enStyle}}">EN</button>
 <button type="button" onClick="{{setPt}}" aria-pressed="{{ptOn}}" style="{{ptStyle}}">PT</button>
 </div>
-<a href="#contact" class="gold" style="margin-left: 8px; padding: 10px 16px; border-radius: 10px; background: #5BAFF9; color: #071533; font-size: 15px; font-weight: 600; text-decoration: none">{{c.navCta}}</a>
+<a href="#contact" class="gold" style="margin-left: 8px; padding: 10px 16px; border-radius: 10px; background: #4A6BFF; color: #050818; font-size: 15px; font-weight: 600; text-decoration: none">{{c.navCta}}</a>
 </div>
 </div>
 </nav>
@@ -57,34 +57,34 @@
 <header id="top" style="max-width: 1180px; margin: 0 auto; padding: 80px 24px 56px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5BAFF9">{{c.eyebrow}}</div>
-<h1 class="h1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; max-width: 760px">{{c.h1a}} <span style="color: #5BAFF9">{{c.h1b}}</span></h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.65; color: #DCEEFF; max-width: 720px">{{c.lede}}</p>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A6BFF">{{c.eyebrow}}</div>
+<h1 class="h1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 56px; line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; max-width: 760px">{{c.h1a}} <span style="color: #4A6BFF">{{c.h1b}}</span></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.65; color: #E8ECFF; max-width: 720px">{{c.lede}}</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a href="#showcase" class="gold" style="padding: 14px 22px; border-radius: 12px; background: #5BAFF9; color: #071533; font-size: 16px; font-weight: 600; text-decoration: none">{{c.ctaWork}} ↓</a>
-<a href="https://www.linkedin.com/in/viniciusgavaa" class="ghost" style="padding: 13px 20px; border-radius: 12px; border: 1px solid #1579E6; color: #DCEEFF; font-size: 16px; font-weight: 500; text-decoration: none">LinkedIn</a>
-<a href="https://github.com/viiniciiusgavaa" class="ghost" style="padding: 13px 20px; border-radius: 12px; border: 1px solid #1579E6; color: #DCEEFF; font-size: 16px; font-weight: 500; text-decoration: none">GitHub</a>
+<a href="#showcase" class="gold" style="padding: 14px 22px; border-radius: 12px; background: #4A6BFF; color: #050818; font-size: 16px; font-weight: 600; text-decoration: none">{{c.ctaWork}} ↓</a>
+<a href="https://www.linkedin.com/in/viniciusgavaa" class="ghost" style="padding: 13px 20px; border-radius: 12px; border: 1px solid #2546F5; color: #E8ECFF; font-size: 16px; font-weight: 500; text-decoration: none">LinkedIn</a>
+<a href="https://github.com/viiniciiusgavaa" class="ghost" style="padding: 13px 20px; border-radius: 12px; border: 1px solid #2546F5; color: #E8ECFF; font-size: 16px; font-weight: 500; text-decoration: none">GitHub</a>
 </div>
 </div>
 <figure style="flex: 0 1 340px; min-width: 240px; margin: 0; position: relative">
-<img src="assets/vinicius.jpg" alt="Vinicius Gava" width="600" height="720" style="width: 100%; height: auto; display: block; border-radius: 24px; border: 1px solid #16386B">
-<figcaption style="position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; background: rgba(7,21,51,0.88); border: 1px solid #16386B; border-radius: 999px; padding: 6px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #DCEEFF"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5BAFF9"></span>{{c.photoTag}}</figcaption>
+<img src="assets/vinicius.jpg" alt="Vinicius Gava" width="600" height="720" style="width: 100%; height: auto; display: block; border-radius: 24px; border: 1px solid #232C5E">
+<figcaption style="position: absolute; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; background: rgba(5,8,24,0.88); border: 1px solid #232C5E; border-radius: 999px; padding: 6px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E8ECFF"><span style="width: 7px; height: 7px; border-radius: 50%; background: #4A6BFF"></span>{{c.photoTag}}</figcaption>
 </figure>
 </div>
-<div style="margin-top: 16px; padding-top: 24px; border-top: 1px solid #16386B; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px">
+<div style="margin-top: 16px; padding-top: 24px; border-top: 1px solid #232C5E; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px">
 <sc-for list="{{stats}}" as="st" hint-placeholder-count="4">
-<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #5BAFF9">{{st.v}}</div><div style="font-size: 14px; color: #A9CBEF; line-height: 1.45">{{st.l}}</div></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #4A6BFF">{{st.v}}</div><div style="font-size: 14px; color: #9AA6D6; line-height: 1.45">{{st.l}}</div></div>
 </sc-for>
 </div>
 </header>
 
 <section id="showcase" style="max-width: 1180px; margin: 0 auto; padding: 24px 24px 24px; display: flex; flex-direction: column; gap: 16px">
-<div style="background: #0A1F44; border: 1px solid #16386B; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px">
 <div style="display: flex; flex-direction: column; gap: 6px; max-width: 620px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5BAFF9">01 · {{c.mapEyebrow}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A6BFF">01 · {{c.mapEyebrow}}</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.01em">{{c.mapTitle}}</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #DCEEFF">{{c.mapLede}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #E8ECFF">{{c.mapLede}}</p>
 </div>
 <div role="tablist" aria-label="{{c.mapTitle}}" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
@@ -92,146 +92,146 @@
 </sc-for>
 </div>
 </div>
-<div style="border-radius: 18px; overflow: hidden; background: #040D22">
+<div style="border-radius: 18px; overflow: hidden; background: #04061A">
 <sc-if value="{{isHosp}}" hint-placeholder-val="{{true}}"><dc-import name="MapHospitality" hint-size="100%,724px"></dc-import></sc-if>
 <sc-if value="{{isSales}}" hint-placeholder-val="{{false}}"><dc-import name="MapSales" hint-size="100%,724px"></dc-import></sc-if>
 <sc-if value="{{isOps}}" hint-placeholder-val="{{false}}"><dc-import name="MapOperations" hint-size="100%,724px"></dc-import></sc-if>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9CBEF">{{c.mapPowers}} · {{flow.title}}</span><span style="{{flow.statusStyle}}">{{flow.status}}</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA6D6">{{c.mapPowers}} · {{flow.title}}</span><span style="{{flow.statusStyle}}">{{flow.status}}</span></div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <sc-for list="{{flow.nodes}}" as="n" hint-placeholder-count="5">
-<div style="{{n.box}}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5BAFF9">{{n.num}}</span><span style="font-size: 13px">{{n.label}}</span></div>
-<sc-if value="{{n.more}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="color: #5BAFF9">→</span></sc-if>
+<div style="{{n.box}}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A6BFF">{{n.num}}</span><span style="font-size: 13px">{{n.label}}</span></div>
+<sc-if value="{{n.more}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="color: #4A6BFF">→</span></sc-if>
 </sc-for>
 </div>
-<div style="font-size: 13px; color: #A9CBEF">{{c.jevNote}}</div>
+<div style="font-size: 13px; color: #9AA6D6">{{c.jevNote}}</div>
 </div>
 </div>
-<a href="#work" style="align-self: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5BAFF9; text-decoration: none; padding: 8px 12px">{{c.hookMap}} ↓</a>
+<a href="#work" style="align-self: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4A6BFF; text-decoration: none; padding: 8px 12px">{{c.hookMap}} ↓</a>
 </section>
 
 <section id="work" style="max-width: 1180px; margin: 0 auto; padding: 72px 24px 40px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5BAFF9">02 · {{c.workEyebrow}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A6BFF">02 · {{c.workEyebrow}}</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.01em">{{c.workTitle}}</h2>
 </div>
-<p style="margin: 0; max-width: 460px; font-size: 16px; line-height: 1.6; color: #A9CBEF">{{c.workLede}}</p>
+<p style="margin: 0; max-width: 460px; font-size: 16px; line-height: 1.6; color: #9AA6D6">{{c.workLede}}</p>
 </div>
 <div role="tablist" aria-label="{{c.workTitle}}" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px">
 <sc-for list="{{works}}" as="w" hint-placeholder-count="3">
 <button type="button" role="tab" aria-selected="{{w.on}}" onClick="{{w.pick}}" class="lift" style="{{w.style}}">
-<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5BAFF9">{{w.num}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9CBEF">{{w.where}}</span></span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #EAF6FF">{{w.name}}</span>
-<span style="font-size: 14px; color: #A9CBEF; line-height: 1.45">{{w.sub}}</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #5BAFF9">{{w.kpi}}</span>
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A6BFF">{{w.num}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA6D6">{{w.where}}</span></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #FFFFFF">{{w.name}}</span>
+<span style="font-size: 14px; color: #9AA6D6; line-height: 1.45">{{w.sub}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #4A6BFF">{{w.kpi}}</span>
 </button>
 </sc-for>
 </div>
 
 <sc-if value="{{isHm}}" hint-placeholder-val="{{true}}">
-<div style="background: #0A1F44; border: 1px solid #16386B; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 8px; max-width: 620px">
-<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #071533; background: #5BAFF9; border-radius: 999px; padding: 3px 10px">{{c.inProd}}</span>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #050818; background: #4A6BFF; border-radius: 999px; padding: 3px 10px">{{c.inProd}}</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">HostMind</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #DCEEFF">{{c.hmLede}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E8ECFF">{{c.hmLede}}</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 10px; align-content: start">
 <sc-for list="{{hmMetrics}}" as="m" hint-placeholder-count="4">
-<div style="background: #071533; border: 1px solid #16386B; border-radius: 14px; padding: 12px 14px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #5BAFF9">{{m.v}}</div><div style="font-size: 12px; color: #A9CBEF; line-height: 1.35">{{m.l}}</div></div>
+<div style="background: #050818; border: 1px solid #232C5E; border-radius: 14px; padding: 12px 14px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #4A6BFF">{{m.v}}</div><div style="font-size: 12px; color: #9AA6D6; line-height: 1.35">{{m.l}}</div></div>
 </sc-for>
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9CBEF">{{c.hmFlow}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA6D6">{{c.hmFlow}}</div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{hmCases}}" as="hc" hint-placeholder-count="3"><button type="button" onClick="{{hc.pick}}" aria-pressed="{{hc.pressed}}" style="{{hc.style}}">{{hc.label}}</button></sc-for></div>
 </div>
 <div class="hm-canvas">
 <div class="hm-top">
-<div class="hm-msg" style="background: #0A1F44; border: 1.5px solid #16386B; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 7px; background: #16386B; color: #5BAFF9; display: flex; align-items: center; justify-content: center; font-size: 13px">✉</span>{{c.hmIn}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9CBEF; border: 1px solid #16386B; border-radius: 999px; padding: 2px 8px">{{c.hmInTag}}</span></div>
-<div style="background: #D6E8FA; color: #071533; border-radius: 12px 12px 12px 4px; padding: 10px 12px; font-size: 14px; line-height: 1.45">{{hm.msg}}</div>
+<div class="hm-msg" style="background: #0C1233; border: 1.5px solid #232C5E; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 7px; background: #232C5E; color: #4A6BFF; display: flex; align-items: center; justify-content: center; font-size: 13px">✉</span>{{c.hmIn}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA6D6; border: 1px solid #232C5E; border-radius: 999px; padding: 2px 8px">{{c.hmInTag}}</span></div>
+<div style="background: #E8ECFF; color: #050818; border-radius: 12px 12px 12px 4px; padding: 10px 12px; font-size: 14px; line-height: 1.45">{{hm.msg}}</div>
 </div>
 <div class="hm-arrow hm-a1" aria-hidden="true">→</div>
-<div class="hm-agent" style="background: #0A1F44; border: 2px solid #EAF6FF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700"><span style="width: 30px; height: 30px; border-radius: 8px; background: #EAF6FF; color: #071533; display: flex; align-items: center; justify-content: center; font-size: 15px">◉</span>HostMind</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #071533; background: #5BAFF9; border-radius: 999px; padding: 2px 8px">{{c.hmAgentTag}}</span></div>
-<div style="background: #071533; border: 1px solid #1579E6; border-radius: 12px; padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5; color: #DCEEFF">{{hm.agentRules}}</div>
-<div style="display: flex; justify-content: space-between; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9CBEF"><span>{{c.hmPortA}}</span><span>{{c.hmPortB}}</span><span>{{c.hmPortC}}</span></div>
+<div class="hm-agent" style="background: #0C1233; border: 2px solid #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700"><span style="width: 30px; height: 30px; border-radius: 8px; background: #FFFFFF; color: #050818; display: flex; align-items: center; justify-content: center; font-size: 15px">◉</span>HostMind</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #050818; background: #4A6BFF; border-radius: 999px; padding: 2px 8px">{{c.hmAgentTag}}</span></div>
+<div style="background: #050818; border: 1px solid #2546F5; border-radius: 12px; padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5; color: #E8ECFF">{{hm.agentRules}}</div>
+<div style="display: flex; justify-content: space-between; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA6D6"><span>{{c.hmPortA}}</span><span>{{c.hmPortB}}</span><span>{{c.hmPortC}}</span></div>
 </div>
 <div class="hm-arrow hm-a2" aria-hidden="true">→</div>
-<div class="hm-reply" style="background: #0A1F44; border: 1.5px solid #16386B; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 7px; background: #16386B; color: #5BAFF9; display: flex; align-items: center; justify-content: center; font-size: 13px">✓</span>{{c.hmOutTitle}}</div>
+<div class="hm-reply" style="background: #0C1233; border: 1.5px solid #232C5E; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 7px; background: #232C5E; color: #4A6BFF; display: flex; align-items: center; justify-content: center; font-size: 13px">✓</span>{{c.hmOutTitle}}</div>
 <span style="{{hm.outStyle}}">{{hm.outLabel}}</span>
 <div style="{{hm.replyBox}}">{{hm.reply}}</div>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9CBEF">{{hm.meta}}</div>
-<div style="border-top: 1px dashed #16386B; padding-top: 8px; font-size: 12px; line-height: 1.4; color: #DCEEFF">{{c.hmHuman}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA6D6">{{hm.meta}}</div>
+<div style="border-top: 1px dashed #232C5E; padding-top: 8px; font-size: 12px; line-height: 1.4; color: #E8ECFF">{{c.hmHuman}}</div>
 </div>
 </div>
 <div class="hm-trunk" aria-hidden="true"></div>
 <div class="hm-subs">
 <sc-for list="{{hmNodes}}" as="n" hint-placeholder-count="5">
-<div style="{{n.box}}"><span class="{{n.stub}}" aria-hidden="true"></span><span style="{{n.iconStyle}}">{{n.icon}}</span><div style="display: flex; flex-direction: column"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">{{n.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9CBEF">{{n.sub}}</span></div><span style="font-size: 13px; line-height: 1.45; color: #DCEEFF">{{n.text}}</span></div>
+<div style="{{n.box}}"><span class="{{n.stub}}" aria-hidden="true"></span><span style="{{n.iconStyle}}">{{n.icon}}</span><div style="display: flex; flex-direction: column"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">{{n.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA6D6">{{n.sub}}</span></div><span style="font-size: 13px; line-height: 1.45; color: #E8ECFF">{{n.text}}</span></div>
 </sc-for>
 </div>
 </div>
-<div style="font-size: 12px; color: #A9CBEF">{{c.chatFoot}}</div>
+<div style="font-size: 12px; color: #9AA6D6">{{c.chatFoot}}</div>
 </div>
 </div>
 </sc-if>
 
 <sc-if value="{{isLc}}" hint-placeholder-val="{{false}}">
-<div style="background: #0A1F44; border: 1px solid #16386B; border-radius: 22px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px">
+<div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 22px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #EAF6FF; border: 1px solid #1579E6; border-radius: 999px; padding: 3px 10px">Cainiao (Alibaba Group) · 2024–25</span>
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FFFFFF; border: 1px solid #2546F5; border-radius: 999px; padding: 3px 10px">Cainiao (Alibaba Group) · 2024–25</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">LostCheck</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #DCEEFF"><span style="color: #5BAFF9; font-weight: 600">{{c.problem}}</span> {{c.lcProblem}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E8ECFF"><span style="color: #4A6BFF; font-weight: 600">{{c.problem}}</span> {{c.lcProblem}}</p>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{lcSteps}}" as="s" hint-placeholder-count="3">
 <div style="{{s.box}}">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5BAFF9; width: 20px">{{s.num}}</span>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 15px; font-weight: 600">{{s.title}}</span><span style="font-size: 13px; color: #A9CBEF; line-height: 1.5">{{s.text}}</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4A6BFF; width: 20px">{{s.num}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 15px; font-weight: 600">{{s.title}}</span><span style="font-size: 13px; color: #9AA6D6; line-height: 1.5">{{s.text}}</span></span>
 <span style="{{s.tagStyle}}">{{s.tag}}</span>
 </div>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 14px; color: #A9CBEF"><span style="color: #EAF6FF; font-weight: 600">{{c.myRole}}</span> {{c.lcRole}}</p>
+<p style="margin: 0; font-size: 14px; color: #9AA6D6"><span style="color: #FFFFFF; font-weight: 600">{{c.myRole}}</span> {{c.lcRole}}</p>
 </div>
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{lcResults}}" as="r" hint-placeholder-count="3">
-<div style="background: #071533; border: 1px solid #16386B; border-radius: 16px; padding: 18px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #5BAFF9">{{r.v}}</div><div style="font-size: 14px; color: #A9CBEF">{{r.l}}</div></div>
+<div style="background: #050818; border: 1px solid #232C5E; border-radius: 16px; padding: 18px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #4A6BFF">{{r.v}}</div><div style="font-size: 14px; color: #9AA6D6">{{r.l}}</div></div>
 </sc-for>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A9CBEF">Python · SQL · AppSheet</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9AA6D6">Python · SQL · AppSheet</div>
 </div>
 </div>
 </sc-if>
 
-<a href="https://github.com/viiniciiusgavaa" class="ghost" style="align-self: flex-start; font-size: 15px; font-weight: 500; color: #DCEEFF; text-decoration: none; border: 1px solid #1579E6; border-radius: 12px; padding: 12px 18px">{{c.moreGh}} ↗</a>
+<a href="https://github.com/viiniciiusgavaa" class="ghost" style="align-self: flex-start; font-size: 15px; font-weight: 500; color: #E8ECFF; text-decoration: none; border: 1px solid #2546F5; border-radius: 12px; padding: 12px 18px">{{c.moreGh}} ↗</a>
 
-<a href="#learn" style="align-self: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5BAFF9; text-decoration: none; padding: 8px 12px">{{c.hookWork}} ↓</a>
+<a href="#learn" style="align-self: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4A6BFF; text-decoration: none; padding: 8px 12px">{{c.hookWork}} ↓</a>
 </section>
 
-<section id="learn" style="background: #040D22; border-top: 1px solid #16386B; border-bottom: 1px solid #16386B">
+<section id="learn" style="background: #04061A; border-top: 1px solid #232C5E; border-bottom: 1px solid #232C5E">
 <div style="max-width: 1180px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5BAFF9">03 · {{c.learnEyebrow}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A6BFF">03 · {{c.learnEyebrow}}</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.01em">{{c.learnTitle}}</h2>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 460px">
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #A9CBEF">{{c.learnLede}}</p>
-<sc-if value="{{isEn}}" hint-placeholder-val="{{true}}"><span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5BAFF9; border: 1px solid #5BAFF9; border-radius: 999px; padding: 3px 10px">Posts in Portuguese</span></sc-if>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #9AA6D6">{{c.learnLede}}</p>
+<sc-if value="{{isEn}}" hint-placeholder-val="{{true}}"><span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A6BFF; border: 1px solid #4A6BFF; border-radius: 999px; padding: 3px 10px">Posts in Portuguese</span></sc-if>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
 <sc-for list="{{posts}}" as="po" hint-placeholder-count="3">
 <a href="{{po.href}}" class="lift" style="{{po.style}}">
-<span style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5BAFF9">{{po.num}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9CBEF">{{po.tag}}</span></span>
-<span style="background: #EAF6FF; color: #071533; border-radius: 12px; padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; white-space: pre; overflow: hidden; opacity: {{po.artOp}}">{{po.art}}</span>
-<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #EAF6FF; line-height: 1.2">{{po.title}}</span>
-<span style="font-size: 14px; color: #A9CBEF; line-height: 1.55">{{po.text}}</span>
+<span style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A6BFF">{{po.num}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA6D6">{{po.tag}}</span></span>
+<span style="background: #FFFFFF; color: #050818; border-radius: 12px; padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; white-space: pre; overflow: hidden; opacity: {{po.artOp}}">{{po.art}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; color: #FFFFFF; line-height: 1.2">{{po.title}}</span>
+<span style="font-size: 14px; color: #9AA6D6; line-height: 1.55">{{po.text}}</span>
 <span style="margin-top: auto; font-size: 14px; font-weight: 600; color: {{po.ctaColor}}">{{po.cta}}</span>
 </a>
 </sc-for>
@@ -241,7 +241,7 @@
 
 <section id="journey" style="max-width: 1180px; margin: 0 auto; padding: 88px 24px 40px; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5BAFF9">04 · {{c.jEyebrow}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A6BFF">04 · {{c.jEyebrow}}</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.01em">{{c.jTitle}}</h2>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 28px">
@@ -250,25 +250,25 @@
 <button type="button" onClick="{{j.pick}}" aria-expanded="{{j.open}}" style="{{j.style}}">
 <span style="width: 44px; height: 44px; border-radius: 10px; overflow: hidden; flex: 0 0 auto; background: {{j.logoBg}}"><img src="{{j.logo}}" alt="{{j.company}}" style="width: 100%; height: 100%; object-fit: {{j.logoFit}}; display: block"></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left">
-<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: #EAF6FF">{{j.company}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9CBEF">{{j.when}}</span></span>
-<span style="font-size: 14px; color: #5BAFF9">{{j.role}}</span>
-<sc-if value="{{j.isOpen}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; line-height: 1.6; color: #DCEEFF; margin-top: 6px">{{j.text}}</span></sc-if>
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: #FFFFFF">{{j.company}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA6D6">{{j.when}}</span></span>
+<span style="font-size: 14px; color: #4A6BFF">{{j.role}}</span>
+<sc-if value="{{j.isOpen}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; line-height: 1.6; color: #E8ECFF; margin-top: 6px">{{j.text}}</span></sc-if>
 </span>
-<span aria-hidden="true" style="font-size: 14px; color: #5BAFF9">{{j.icon}}</span>
+<span aria-hidden="true" style="font-size: 14px; color: #4A6BFF">{{j.icon}}</span>
 </button>
 </sc-for>
 </div>
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="background: #0A1F44; border: 1px solid #16386B; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9CBEF">{{c.edu}}</div>
+<div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA6D6">{{c.edu}}</div>
 <sc-for list="{{edu}}" as="e" hint-placeholder-count="4">
-<div style="display: flex; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5BAFF9; width: 40px; flex: 0 0 auto">{{e.y}}</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{e.t}}</span><span style="font-size: 13px; color: #A9CBEF">{{e.s}}</span></span></div>
+<div style="display: flex; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4A6BFF; width: 40px; flex: 0 0 auto">{{e.y}}</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{e.t}}</span><span style="font-size: 13px; color: #9AA6D6">{{e.s}}</span></span></div>
 </sc-for>
 </div>
-<div style="background: #0A1F44; border: 1px solid #16386B; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9CBEF">{{c.toolbox}}</div>
+<div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA6D6">{{c.toolbox}}</div>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{skills}}" as="sk" hint-placeholder-count="12"><span style="font-size: 13px; color: #DCEEFF; background: #071533; border: 1px solid #16386B; border-radius: 8px; padding: 4px 9px">{{sk}}</span></sc-for>
+<sc-for list="{{skills}}" as="sk" hint-placeholder-count="12"><span style="font-size: 13px; color: #E8ECFF; background: #050818; border: 1px solid #232C5E; border-radius: 8px; padding: 4px 9px">{{sk}}</span></sc-for>
 </div>
 </div>
 </div>
@@ -277,51 +277,51 @@
 
 
 
-<footer id="contact" style="background: #040D22; border-top: 1px solid #16386B">
+<footer id="contact" style="background: #04061A; border-top: 1px solid #232C5E">
 <div style="max-width: 1180px; margin: 0 auto; padding: 80px 24px 56px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5BAFF9">05 · {{c.cEyebrow}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A6BFF">05 · {{c.cEyebrow}}</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -0.01em; max-width: 760px">{{c.cTitle}}</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #DCEEFF; max-width: 640px">{{c.cLede}}</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #E8ECFF; max-width: 640px">{{c.cLede}}</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a href="mailto:viiniciiusgava@gmail.com" class="gold" style="padding: 14px 22px; border-radius: 12px; background: #5BAFF9; color: #071533; font-size: 16px; font-weight: 600; text-decoration: none">{{c.cEmail}}</a>
-<a href="https://www.linkedin.com/in/viniciusgavaa" class="ghost" style="padding: 13px 20px; border-radius: 12px; border: 1px solid #1579E6; color: #DCEEFF; font-size: 16px; font-weight: 500; text-decoration: none">LinkedIn</a>
-<a href="https://github.com/viiniciiusgavaa" class="ghost" style="padding: 13px 20px; border-radius: 12px; border: 1px solid #1579E6; color: #DCEEFF; font-size: 16px; font-weight: 500; text-decoration: none">GitHub</a>
+<a href="mailto:viiniciiusgava@gmail.com" class="gold" style="padding: 14px 22px; border-radius: 12px; background: #4A6BFF; color: #050818; font-size: 16px; font-weight: 600; text-decoration: none">{{c.cEmail}}</a>
+<a href="https://www.linkedin.com/in/viniciusgavaa" class="ghost" style="padding: 13px 20px; border-radius: 12px; border: 1px solid #2546F5; color: #E8ECFF; font-size: 16px; font-weight: 500; text-decoration: none">LinkedIn</a>
+<a href="https://github.com/viiniciiusgavaa" class="ghost" style="padding: 13px 20px; border-radius: 12px; border: 1px solid #2546F5; color: #E8ECFF; font-size: 16px; font-weight: 500; text-decoration: none">GitHub</a>
 </div>
 <div id="agent" style="width: 100%; margin-top: 24px">
-<div style="background: #0A1F44; border: 1px solid #16386B; border-radius: 22px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px">
+<div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 22px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5BAFF9">{{c.aEyebrow}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #4A6BFF">{{c.aEyebrow}}</div>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">{{c.aTitle}}</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #DCEEFF">{{c.aLede}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #E8ECFF">{{c.aLede}}</p>
 <sc-for list="{{roadmap}}" as="r" hint-placeholder-count="4">
-<div style="display: flex; gap: 10px; font-size: 14px; color: #DCEEFF"><span style="color: {{r.color}}; width: 16px">{{r.icon}}</span><span>{{r.t}}</span></div>
+<div style="display: flex; gap: 10px; font-size: 14px; color: #E8ECFF"><span style="color: {{r.color}}; width: 16px">{{r.icon}}</span><span>{{r.t}}</span></div>
 </sc-for>
 </div>
-<div style="flex: 1 1 440px; min-width: 0; background: #071533; border: 1px solid #16386B; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 600">{{c.aBot}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5BAFF9; border: 1px solid #5BAFF9; border-radius: 999px; padding: 2px 9px">{{c.aBadge}}</span></div>
-<div style="align-self: flex-end; font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #16386B; border-radius: 12px; padding: 8px 12px">{{askText}}</div>
-<div style="font-size: 15px; line-height: 1.6; color: #EAF6FF; background: #0A1F44; border: 1px solid #16386B; border-radius: 12px; padding: 12px 14px">{{answerText}}</div>
+<div style="flex: 1 1 440px; min-width: 0; background: #050818; border: 1px solid #232C5E; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 600">{{c.aBot}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A6BFF; border: 1px solid #4A6BFF; border-radius: 999px; padding: 2px 9px">{{c.aBadge}}</span></div>
+<div style="align-self: flex-end; font-family: 'JetBrains Mono', monospace; font-size: 14px; background: #232C5E; border-radius: 12px; padding: 8px 12px">{{askText}}</div>
+<div style="font-size: 15px; line-height: 1.6; color: #FFFFFF; background: #0C1233; border: 1px solid #232C5E; border-radius: 12px; padding: 12px 14px">{{answerText}}</div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{cmds}}" as="cm" hint-placeholder-count="5"><button type="button" onClick="{{cm.pick}}" style="{{cm.style}}">{{cm.label}}</button></sc-for>
 </div>
 </div>
 </div>
 </div>
-<div style="width: 100%; border-top: 1px solid #16386B; margin-top: 32px; padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5BAFF9"><span>© 2026 Vinicius Gava</span><span>{{c.footNote}}</span></div>
+<div style="width: 100%; border-top: 1px solid #232C5E; margin-top: 32px; padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A6BFF"><span>© 2026 Vinicius Gava</span><span>{{c.footNote}}</span></div>
 </div>
 </footer>
 
 </div>
 </template>
 <template id="tpl-MapHospitality">
-<div style="font-family: Inter, system-ui, sans-serif; color: #EAF6FF;">
+<div style="font-family: Inter, system-ui, sans-serif; color: #FFFFFF;">
 <div>
 
 
-<div style="position: relative; border-radius: 20px; overflow: hidden; border: 1px solid #16386B; background: radial-gradient(circle at 58% 62%, rgba(91,175,249,0.10), rgba(4,13,34,0) 55%), #040D22">
+<div style="position: relative; border-radius: 20px; overflow: hidden; border: 1px solid #232C5E; background: radial-gradient(circle at 58% 62%, rgba(74,107,255,0.10), rgba(4,6,26,0) 55%), #04061A">
   <div style="position: relative; width: 100%; aspect-ratio: 1000 / 640">
     <svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
-      <g fill="#0A1F44">
+      <g fill="#0C1233">
         <ellipse cx="425" cy="195" rx="26" ry="20"></ellipse>
         <ellipse cx="392" cy="238" rx="18" ry="12"></ellipse>
         <ellipse cx="545" cy="300" rx="14" ry="10"></ellipse>
@@ -331,7 +331,7 @@
         <ellipse cx="760" cy="90" rx="28" ry="40"></ellipse>
         <ellipse cx="480" cy="560" rx="22" ry="16"></ellipse>
       </g>
-      <g stroke="#5BAFF9" stroke-opacity="0.26" fill="none">
+      <g stroke="#4A6BFF" stroke-opacity="0.26" fill="none">
         <path d="M140 610 L360 470 L520 365 L600 250 L645 120 L700 0" stroke-width="2"></path>
         <path d="M120 470 L560 488 L1000 560" stroke-width="2"></path>
         <path d="M300 0 L292 640" stroke-width="1.2"></path>
@@ -340,25 +340,25 @@
         <path d="M560 232 L1000 200" stroke-width="1.2"></path>
         <path d="M340 300 L520 345" stroke-width="1" stroke-opacity="0.18"></path>
       </g>
-      <g fill="#1F4A85"><circle cx="250" cy="500" r="4"></circle><circle cx="268" cy="522" r="4"></circle><circle cx="330" cy="505" r="4"></circle><circle cx="420" cy="520" r="4"></circle><circle cx="440" cy="590" r="4"></circle><circle cx="545" cy="600" r="4"></circle><circle cx="700" cy="440" r="4"></circle><circle cx="230" cy="590" r="4"></circle><circle cx="380" cy="612" r="4"></circle><circle cx="612" cy="432" r="4"></circle><circle cx="300" cy="545" r="4"></circle><circle cx="560" cy="440" r="4"></circle></g>
-      <g font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1F4A85" letter-spacing="3">
+      <g fill="#2B3A80"><circle cx="250" cy="500" r="4"></circle><circle cx="268" cy="522" r="4"></circle><circle cx="330" cy="505" r="4"></circle><circle cx="420" cy="520" r="4"></circle><circle cx="440" cy="590" r="4"></circle><circle cx="545" cy="600" r="4"></circle><circle cx="700" cy="440" r="4"></circle><circle cx="230" cy="590" r="4"></circle><circle cx="380" cy="612" r="4"></circle><circle cx="612" cy="432" r="4"></circle><circle cx="300" cy="545" r="4"></circle><circle cx="560" cy="440" r="4"></circle></g>
+      <g font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#2B3A80" letter-spacing="3">
         <text x="600" y="385" text-anchor="middle">LAKE BUENA VISTA</text>
         <text x="175" y="525" text-anchor="middle">FOUR CORNERS</text>
         <text x="410" y="448" text-anchor="middle">CELEBRATION</text>
         <text x="705" y="545" text-anchor="middle">KISSIMMEE</text>
       </g>
-      <g font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#A9CBEF">
-        <rect x="284" y="70" width="32" height="18" rx="4" fill="#040D22" stroke="#1579E6"></rect><text x="300" y="83" text-anchor="middle">429</text>
-        <rect x="586" y="236" width="28" height="18" rx="4" fill="#040D22" stroke="#1579E6"></rect><text x="600" y="249" text-anchor="middle">I-4</text>
-        <rect x="186" y="462" width="32" height="18" rx="4" fill="#040D22" stroke="#1579E6"></rect><text x="202" y="475" text-anchor="middle">192</text>
-        <rect x="824" y="312" width="32" height="18" rx="4" fill="#040D22" stroke="#1579E6"></rect><text x="840" y="325" text-anchor="middle">417</text>
-        <rect x="764" y="200" width="32" height="18" rx="4" fill="#040D22" stroke="#1579E6"></rect><text x="780" y="213" text-anchor="middle">528</text>
+      <g font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#9AA6D6">
+        <rect x="284" y="70" width="32" height="18" rx="4" fill="#04061A" stroke="#2546F5"></rect><text x="300" y="83" text-anchor="middle">429</text>
+        <rect x="586" y="236" width="28" height="18" rx="4" fill="#04061A" stroke="#2546F5"></rect><text x="600" y="249" text-anchor="middle">I-4</text>
+        <rect x="186" y="462" width="32" height="18" rx="4" fill="#04061A" stroke="#2546F5"></rect><text x="202" y="475" text-anchor="middle">192</text>
+        <rect x="824" y="312" width="32" height="18" rx="4" fill="#04061A" stroke="#2546F5"></rect><text x="840" y="325" text-anchor="middle">417</text>
+        <rect x="764" y="200" width="32" height="18" rx="4" fill="#04061A" stroke="#2546F5"></rect><text x="780" y="213" text-anchor="middle">528</text>
       </g>
     </svg>
 
     <sc-for list="{{routes}}" as="l" hint-placeholder-count="8">
       <svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible">
-        <path d="{{l.d}}" fill="none" stroke="#5BAFF9" stroke-opacity="0.14" stroke-width="9" stroke-linecap="round"></path>
+        <path d="{{l.d}}" fill="none" stroke="#4A6BFF" stroke-opacity="0.14" stroke-width="9" stroke-linecap="round"></path>
         <path d="{{l.d}}" fill="none" stroke="{{l.color}}" stroke-width="2" stroke-linecap="round" stroke-dasharray="{{l.dash}}"></path>
         <path class="flow" d="{{l.d}}" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 30"></path>
       </svg>
@@ -366,12 +366,12 @@
 
     <sc-for list="{{dests}}" as="d" hint-placeholder-count="8">
       <div class="mdest" style="position: absolute; left: {{d.left}}; top: {{d.top}}; width: 40px; height: 40px; margin: -20px 0 0 -20px">
-        <div style="width: 40px; height: 40px; border-radius: 50%; background: #071533; border: 2px solid #5BAFF9; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #B9DEFF; box-shadow: 0 0 14px rgba(91,175,249,0.35)">
+        <div style="width: 40px; height: 40px; border-radius: 50%; background: #050818; border: 2px solid #4A6BFF; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #C7D2FF; box-shadow: 0 0 14px rgba(74,107,255,0.35)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{d.icon}}"></path></svg>
         </div>
         <div class="mlabel" style="position: absolute; left: {{d.lx}}; right: {{d.rx}}; top: {{d.ty}}; transform: {{d.tf}}; white-space: nowrap; text-align: {{d.ta}}; line-height: 1.15; text-shadow: 0 1px 6px #000000">
-          <div style="font-size: 14px; font-weight: 700; color: #B9DEFF">{{d.min}} min</div>
-          <div style="font-size: 12px; font-weight: 600; color: #EAF6FF">{{d.name}}</div>
+          <div style="font-size: 14px; font-weight: 700; color: #C7D2FF">{{d.min}} min</div>
+          <div style="font-size: 12px; font-weight: 600; color: #FFFFFF">{{d.name}}</div>
         </div>
       </div>
     </sc-for>
@@ -382,48 +382,48 @@
       </button>
     </sc-for>
 
-    <div style="position: absolute; left: {{selPin.left}}; top: {{selPin.top}}; transform: translate(-50%, -46px); pointer-events: none; white-space: nowrap; font-size: 13px; font-weight: 600; color: #EAF6FF; background: #071533; border: 1px solid #5BAFF9; padding: 6px 12px; border-radius: 999px">{{sel.name}}</div>
+    <div style="position: absolute; left: {{selPin.left}}; top: {{selPin.top}}; transform: translate(-50%, -46px); pointer-events: none; white-space: nowrap; font-size: 13px; font-weight: 600; color: #FFFFFF; background: #050818; border: 1px solid #4A6BFF; padding: 6px 12px; border-radius: 999px">{{sel.name}}</div>
 
   </div>
-    <aside class="ovl" style="position: absolute; left: 16px; top: 16px; width: 280px; max-width: calc(100% - 32px); background: rgba(7,21,51,0.94); border: 1px solid #16386B; border-radius: 16px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+    <aside class="ovl" style="position: absolute; left: 16px; top: 16px; width: 280px; max-width: calc(100% - 32px); background: rgba(5,8,24,0.94); border: 1px solid #232C5E; border-radius: 16px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
       <div>
-        <div style="font-size: 24px; font-weight: 700; color: #5BAFF9; letter-spacing: -0.02em">StayFinder</div>
-        <div style="font-size: 13px; color: #A9CBEF; margin-top: 2px">Search a vacation home and see the drive time to every park.</div>
+        <div style="font-size: 24px; font-weight: 700; color: #4A6BFF; letter-spacing: -0.02em">StayFinder</div>
+        <div style="font-size: 13px; color: #9AA6D6; margin-top: 2px">Search a vacation home and see the drive time to every park.</div>
       </div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
         <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
-          <div style="background: #0A1F44; border: 1px solid #16386B; border-radius: 12px; padding: 10px 12px">
-            <div style="font-size: 24px; font-weight: 700; color: #B9DEFF">{{k.value}}</div>
-            <div style="font-size: 11px; color: #A9CBEF; line-height: 1.3">{{k.label}}</div>
+          <div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 12px; padding: 10px 12px">
+            <div style="font-size: 24px; font-weight: 700; color: #C7D2FF">{{k.value}}</div>
+            <div style="font-size: 11px; color: #9AA6D6; line-height: 1.3">{{k.label}}</div>
           </div>
         </sc-for>
       </div>
       <div style="display: flex; flex-direction: column; gap: 6px">
-        <label for="q" style="font-size: 12px; font-weight: 600; color: #A9CBEF">Search a property</label>
-        <input id="q" type="text" placeholder="Disney Springs" value="{{q}}" onChange="{{onSearch}}" style="height: 44px; box-sizing: border-box; border: 1px solid #1579E6; border-radius: 999px; padding: 0 16px; font: inherit; font-size: 14px; background: #040D22; color: #EAF6FF">
+        <label for="q" style="font-size: 12px; font-weight: 600; color: #9AA6D6">Search a property</label>
+        <input id="q" type="text" placeholder="Disney Springs" value="{{q}}" onChange="{{onSearch}}" style="height: 44px; box-sizing: border-box; border: 1px solid #2546F5; border-radius: 999px; padding: 0 16px; font: inherit; font-size: 14px; background: #04061A; color: #FFFFFF">
         <sc-for list="{{matches}}" as="m" hint-placeholder-count="0">
-          <button type="button" onClick="{{m.pick}}" style="min-height: 40px; text-align: left; border: 1px solid #16386B; border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 13px; cursor: pointer; background: #0A1F44; color: #EAF6FF">{{m.name}} · <span style="color: #A9CBEF">{{m.area}}</span></button>
+          <button type="button" onClick="{{m.pick}}" style="min-height: 40px; text-align: left; border: 1px solid #232C5E; border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 13px; cursor: pointer; background: #0C1233; color: #FFFFFF">{{m.name}} · <span style="color: #9AA6D6">{{m.area}}</span></button>
         </sc-for>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #A9CBEF">
-        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #5BAFF9"></span>Properties</span>
-        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid #5BAFF9; box-sizing: border-box"></span>Parks and airport</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #9AA6D6">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A6BFF"></span>Properties</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; border: 2px solid #4A6BFF; box-sizing: border-box"></span>Parks and airport</span>
       </div>
-      <span style="align-self: flex-start; font-size: 11px; font-weight: 600; color: #071533; background: #B9DEFF; padding: 3px 10px; border-radius: 999px">Demo · fictional data</span>
+      <span style="align-self: flex-start; font-size: 11px; font-weight: 600; color: #050818; background: #C7D2FF; padding: 3px 10px; border-radius: 999px">Demo · fictional data</span>
     </aside>
 
-    <div class="ovl" style="position: absolute; right: 16px; bottom: 16px; width: 330px; max-width: calc(100% - 32px); background: rgba(7,21,51,0.95); border: 1px solid #5BAFF9; border-radius: 16px; padding: 18px; box-sizing: border-box">
-      <div style="font-size: 22px; font-weight: 700; color: #B9DEFF; letter-spacing: -0.01em">{{sel.name}}</div>
-      <div style="font-size: 12px; color: #A9CBEF; margin: 2px 0 12px">{{sel.sub}}</div>
+    <div class="ovl" style="position: absolute; right: 16px; bottom: 16px; width: 330px; max-width: calc(100% - 32px); background: rgba(5,8,24,0.95); border: 1px solid #4A6BFF; border-radius: 16px; padding: 18px; box-sizing: border-box">
+      <div style="font-size: 22px; font-weight: 700; color: #C7D2FF; letter-spacing: -0.01em">{{sel.name}}</div>
+      <div style="font-size: 12px; color: #9AA6D6; margin: 2px 0 12px">{{sel.sub}}</div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 8px">
         <sc-for list="{{dests}}" as="d" hint-placeholder-count="8">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px">
-            <span style="display: flex; align-items: center; gap: 6px; color: #EAF6FF; overflow: hidden; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B9DEFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{d.icon}}"></path></svg>{{d.short}}</span>
-            <span style="font-weight: 700; color: #B9DEFF">{{d.min}} min</span>
+            <span style="display: flex; align-items: center; gap: 6px; color: #FFFFFF; overflow: hidden; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C7D2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{d.icon}}"></path></svg>{{d.short}}</span>
+            <span style="font-weight: 700; color: #C7D2FF">{{d.min}} min</span>
           </div>
         </sc-for>
       </div>
-      <a href="#" style="margin-top: 14px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #5BAFF9; color: #071533; text-decoration: none; font-weight: 600; font-size: 14px">Open full profile →</a>
+      <a href="#" style="margin-top: 14px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #4A6BFF; color: #050818; text-decoration: none; font-weight: 600; font-size: 14px">Open full profile →</a>
     </div>
 </div>
 </div>
@@ -431,14 +431,14 @@
 </template>
 <template id="tpl-MapSales">
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #EAF6FF;">
+<div style="font-family: Inter, system-ui, sans-serif; color: #FFFFFF;">
 <div>
 
 
-<div style="position: relative; border-radius: 20px; overflow: hidden; border: 1px solid #16386B; background: radial-gradient(circle at 40% 45%, rgba(77,123,255,0.09), rgba(4,13,34,0) 55%), #040D22">
+<div style="position: relative; border-radius: 20px; overflow: hidden; border: 1px solid #232C5E; background: radial-gradient(circle at 40% 45%, rgba(77,123,255,0.09), rgba(4,6,26,0) 55%), #04061A">
   <div style="position: relative; width: 100%; aspect-ratio: 1000 / 640">
     <svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
-      <g fill="#0A1F44">
+      <g fill="#0C1233">
         <path d="M720 0 L775 0 L778 165 L792 195 L745 225 L700 212 L716 120 Z"></path>
         <path d="M560 232 L700 212 L745 225 L792 195 L806 232 L762 292 L735 332 L705 410 L692 470 L640 502 L560 482 L520 432 L470 382 L500 332 L522 282 Z"></path>
         <path d="M792 195 L822 160 L884 168 L862 202 L808 216 L806 232 Z"></path>
@@ -453,7 +453,7 @@
         <path d="M300 498 L330 470 L520 432 L560 482 L500 494 L340 504 Z"></path>
         <path d="M262 250 L312 240 L332 320 L342 400 L330 470 L300 498 L252 480 L256 380 Z"></path>
       </g>
-      <ellipse cx="762" cy="268" rx="16" ry="12" fill="#040D22" stroke="#4D7BFF" stroke-opacity="0.35"></ellipse>
+      <ellipse cx="762" cy="268" rx="16" ry="12" fill="#04061A" stroke="#4D7BFF" stroke-opacity="0.35"></ellipse>
       <g stroke="#4D7BFF" stroke-opacity="0.16" stroke-width="1.4" fill="none">
         <path d="M0 220 L240 300 L520 240 L700 60"></path>
         <path d="M120 0 L180 640"></path>
@@ -463,7 +463,7 @@
         <path d="M560 640 L620 520"></path>
         <path d="M0 120 L240 160"></path>
       </g>
-      <g fill="#16386B">
+      <g fill="#232C5E">
         <rect x="200" y="300" width="40" height="7"></rect><rect x="200" y="318" width="40" height="7"></rect><rect x="200" y="336" width="40" height="7"></rect><rect x="200" y="354" width="40" height="7"></rect><rect x="200" y="372" width="40" height="7"></rect>
         <rect x="470" y="300" width="40" height="7"></rect><rect x="470" y="318" width="34" height="7"></rect>
       </g>
@@ -508,14 +508,14 @@
     </sc-for>
 
   </div>
-    <aside class="ovl" style="position: absolute; left: 16px; top: 16px; width: 270px; max-width: calc(100% - 32px); background: rgba(7,21,51,0.94); border: 1px solid #16386B; border-radius: 16px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+    <aside class="ovl" style="position: absolute; left: 16px; top: 16px; width: 270px; max-width: calc(100% - 32px); background: rgba(5,8,24,0.94); border: 1px solid #232C5E; border-radius: 16px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
       <div>
         <div style="font-size: 26px; font-weight: 800; color: #4D7BFF; letter-spacing: -0.02em">Flowhub</div>
         <div style="font-size: 13px; color: #A9B2CF; margin-top: 2px">Warehouse-to-store sales network. Click a store.</div>
       </div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
         <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
-          <div style="background: #0A1F44; border: 1px solid #16386B; border-radius: 12px; padding: 10px 12px">
+          <div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 12px; padding: 10px 12px">
             <div style="font-size: 22px; font-weight: 800; color: #8FA8FF">{{k.value}}</div>
             <div style="font-size: 11px; color: #A9B2CF; line-height: 1.3">{{k.label}}</div>
           </div>
@@ -534,7 +534,7 @@
       <span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: #070A16; background: #8FA8FF; padding: 3px 10px; border-radius: 999px">Demo · fictional data</span>
     </aside>
 
-    <div class="ovl" style="position: absolute; right: 16px; bottom: 16px; width: 330px; max-width: calc(100% - 32px); background: rgba(7,21,51,0.95); border: 1px solid #4D7BFF; border-radius: 16px; padding: 18px; box-sizing: border-box; box-shadow: 0 0 28px rgba(77,123,255,0.25)">
+    <div class="ovl" style="position: absolute; right: 16px; bottom: 16px; width: 330px; max-width: calc(100% - 32px); background: rgba(5,8,24,0.95); border: 1px solid #4D7BFF; border-radius: 16px; padding: 18px; box-sizing: border-box; box-shadow: 0 0 28px rgba(77,123,255,0.25)">
       <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
         <div style="font-size: 24px; font-weight: 800; color: #8FA8FF; letter-spacing: -0.01em">{{sel.name}}</div>
         <div style="font-size: 12px; font-weight: 800; color: {{sel.growthColor}}">{{sel.growth}} MoM</div>
@@ -542,7 +542,7 @@
       <div style="font-size: 12px; color: #A9B2CF; margin: 2px 0 12px">Supplied by Warehouse NJ-01 · {{sel.dist}} mi</div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
         <sc-for list="{{cardRows}}" as="r" hint-placeholder-count="4">
-          <div style="background: #0A1F44; border: 1px solid #16386B; border-radius: 10px; padding: 8px 10px">
+          <div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 10px; padding: 8px 10px">
             <div style="font-size: 11px; color: #A9B2CF">{{r.label}}</div>
             <div style="font-size: 17px; font-weight: 800">{{r.value}}</div>
           </div>
@@ -556,15 +556,15 @@
 </template>
 <template id="tpl-MapOperations">
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #EAF6FF;">
+<div style="font-family: Inter, system-ui, sans-serif; color: #FFFFFF;">
 <div>
 
 
-<div style="position: relative; border-radius: 20px; overflow: hidden; border: 1px solid #16386B; background: radial-gradient(circle at 45% 55%, rgba(246,241,233,0.08), rgba(4,13,34,0) 55%), #040D22">
+<div style="position: relative; border-radius: 20px; overflow: hidden; border: 1px solid #232C5E; background: radial-gradient(circle at 45% 55%, rgba(246,241,233,0.08), rgba(4,6,26,0) 55%), #04061A">
   <div style="position: relative; width: 100%; aspect-ratio: 1000 / 640">
     <svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
       <defs>
-        <pattern id="opsgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 L0 0 L0 40" fill="none" stroke="#0A1F44" stroke-width="1"></path></pattern>
+        <pattern id="opsgrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 L0 0 L0 40" fill="none" stroke="#0C1233" stroke-width="1"></path></pattern>
       </defs>
       <rect width="1000" height="640" fill="url(#opsgrid)"></rect>
       <g transform="translate(120 0)">
@@ -608,14 +608,14 @@
     </sc-for>
 
   </div>
-    <aside class="ovl" style="position: absolute; left: 16px; top: 16px; width: 250px; max-width: calc(100% - 32px); background: rgba(7,21,51,0.94); border: 1px solid #16386B; border-radius: 16px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+    <aside class="ovl" style="position: absolute; left: 16px; top: 16px; width: 250px; max-width: calc(100% - 32px); background: rgba(5,8,24,0.94); border: 1px solid #232C5E; border-radius: 16px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
       <div>
         <div style="font-size: 26px; font-weight: 800; color: #F2F4FA; letter-spacing: -0.02em">Routewise</div>
         <div style="font-size: 13px; color: #A9B2CF; margin-top: 2px">Last-mile network and SLA by region. Click a city.</div>
       </div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
         <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
-          <div style="background: #0A1F44; border: 1px solid #16386B; border-radius: 12px; padding: 10px 12px">
+          <div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 12px; padding: 10px 12px">
             <div style="font-size: 22px; font-weight: 800; color: {{k.color}}">{{k.value}}</div>
             <div style="font-size: 11px; color: #A9B2CF; line-height: 1.3">{{k.label}}</div>
           </div>
@@ -628,15 +628,15 @@
       <span style="align-self: flex-start; font-size: 11px; font-weight: 700; color: #070A16; background: #F2F4FA; padding: 3px 10px; border-radius: 999px">Demo · fictional data</span>
     </aside>
 
-    <div class="ovl" style="position: absolute; right: 16px; top: 16px; width: 260px; max-width: calc(100% - 32px); background: rgba(7,21,51,0.94); border: 1px solid #F2F4FA; border-radius: 16px; padding: 14px 16px; box-sizing: border-box; box-shadow: 0 0 24px rgba(242,244,250,0.22)">
+    <div class="ovl" style="position: absolute; right: 16px; top: 16px; width: 260px; max-width: calc(100% - 32px); background: rgba(5,8,24,0.94); border: 1px solid #F2F4FA; border-radius: 16px; padding: 14px 16px; box-sizing: border-box; box-shadow: 0 0 24px rgba(242,244,250,0.22)">
       <div style="font-size: 11px; font-weight: 700; color: #A9B2CF; letter-spacing: 0.1em">HUB SP-01 · LIVE</div>
       <div style="display: flex; align-items: baseline; gap: 6px; margin-top: 4px"><span style="font-size: 26px; font-weight: 800; color: #F2F4FA">{{hubStats.throughput}}</span><span style="font-size: 12px; color: #A9B2CF">packages/day</span></div>
       <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 10px"><span style="color: #A9B2CF">Dock utilization</span><span style="font-weight: 800">82%</span></div>
-      <div style="height: 4px; border-radius: 2px; background: #16386B; margin-top: 4px"><div style="height: 4px; width: 82%; border-radius: 2px; background: #F2F4FA; box-shadow: 0 0 8px #F2F4FA"></div></div>
+      <div style="height: 4px; border-radius: 2px; background: #232C5E; margin-top: 4px"><div style="height: 4px; width: 82%; border-radius: 2px; background: #F2F4FA; box-shadow: 0 0 8px #F2F4FA"></div></div>
       <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 10px"><span style="color: #A9B2CF">Dispatch cutoff</span><span style="font-weight: 800">14:00</span></div>
     </div>
 
-    <div class="ovl" style="position: absolute; right: 16px; bottom: 16px; width: 320px; max-width: calc(100% - 32px); background: rgba(7,21,51,0.95); border: 1px solid {{sel.color}}; border-radius: 16px; padding: 18px; box-sizing: border-box; box-shadow: 0 0 28px {{sel.glow}}">
+    <div class="ovl" style="position: absolute; right: 16px; bottom: 16px; width: 320px; max-width: calc(100% - 32px); background: rgba(5,8,24,0.95); border: 1px solid {{sel.color}}; border-radius: 16px; padding: 18px; box-sizing: border-box; box-shadow: 0 0 28px {{sel.glow}}">
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
         <div style="font-size: 24px; font-weight: 800; color: {{sel.color}}; letter-spacing: -0.01em">{{sel.name}}</div>
         <span style="font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: {{sel.color}}; color: #070A16">{{sel.status}}</span>
@@ -644,7 +644,7 @@
       <div style="font-size: 12px; color: #A9B2CF; margin: 2px 0 12px">Served from Hub SP-01 · {{sel.km}} km</div>
       <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
         <sc-for list="{{cardRows}}" as="r" hint-placeholder-count="4">
-          <div style="background: #0A1F44; border: 1px solid #16386B; border-radius: 10px; padding: 8px 10px">
+          <div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 10px; padding: 8px 10px">
             <div style="font-size: 11px; color: #A9B2CF">{{r.label}}</div>
             <div style="font-size: 17px; font-weight: 800">{{r.value}}</div>
           </div>
