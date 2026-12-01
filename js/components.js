@@ -1,5 +1,5 @@
 DC.register('Main', (function () {
-var GOLD = '#D9A441', CREAM = '#F6F1E9', SLATE = '#9CC0CF';
+var ACCENT = '#5BAFF9', CREAM = '#EAF6FF', SLATE = '#A9CBEF';
 var COPY = {
   en: {
     status: 'Open to remote · Contractor', photoTag: 'Vitória, ES · Remote', navWork: 'Work', navLearn: 'Start here', navJourney: 'Journey', navAgent: 'My agent', navCta: 'Get in touch', langLabel: 'Language',
@@ -11,7 +11,7 @@ var COPY = {
     inProd: 'In production', hmLede: 'AI guest-messaging agent for a U.S. vacation rental operation. It reuses the team\'s approved Quick Replies when they fit, answers the rest from the company\'s own rules, and hands the conversation to a person when it isn\'t sure.',
     hmFlow: 'Where automation runs and where AI decides', chatTitle: 'guest messaging · airbnb', chatNote: 'illustrative', chatFoot: 'Names and details are illustrative. The company and its data are anonymized.',
     mapTitle: 'One component, three businesses', mapLede: 'The same interactive map with only the data swapped: travel time to the parks, sales by store, or SLA by region. Click the pins. Fictional data.',
-    mapPowers: 'What this map powers', jevNote: 'Step in gold = AI confidence check. The flow only acts on its own when it is sure; otherwise a person decides.',
+    mapPowers: 'What this map powers', jevNote: 'Step highlighted in blue = AI confidence check. The flow only acts on its own when it is sure; otherwise a person decides.',
     problem: 'Problem.', lcProblem: 'More than 200 packages a day were being marked as missing when many were not, inflating losses and daily exposure.',
     myRole: 'My role.', lcRole: 'Designed and built the pipeline and rolled out the app to the operators.',
     moreGh: 'More projects on GitHub',
@@ -30,7 +30,7 @@ var COPY = {
     inProd: 'Em produção', hmLede: 'Agente de IA que responde hóspedes de uma operação de aluguel por temporada nos EUA. Reaproveita as respostas rápidas aprovadas pelo time quando servem, responde o resto com as regras da própria empresa e passa a conversa para uma pessoa quando não tem certeza.',
     hmFlow: 'Onde roda automação e onde a IA decide', chatTitle: 'mensagens de hóspedes · airbnb', chatNote: 'ilustrativo', chatFoot: 'Nomes e detalhes são ilustrativos. A empresa e os dados estão anonimizados.',
     mapTitle: 'Um componente, três negócios', mapLede: 'O mesmo mapa interativo, trocando só os dados: tempo até os parques, vendas por loja ou SLA por região. Clique nos pinos. Dados fictícios.',
-    mapPowers: 'O que este mapa alimenta', jevNote: 'Etapa em dourado = checagem de confiança da IA. O fluxo só age sozinho quando tem certeza; senão, uma pessoa decide.',
+    mapPowers: 'O que este mapa alimenta', jevNote: 'Etapa em azul = checagem de confiança da IA. O fluxo só age sozinho quando tem certeza; senão, uma pessoa decide.',
     problem: 'Problema.', lcProblem: 'Mais de 200 pacotes por dia eram marcados como extraviados sem estarem, inflando as perdas e a exposição diária.',
     myRole: 'Meu papel.', lcRole: 'Desenhei e construí o pipeline e implantei o app com os operadores.',
     moreGh: 'Mais projetos no GitHub',
@@ -60,12 +60,12 @@ class Component extends DCLogic {
     try { document.documentElement.lang = pt ? 'pt-BR' : 'en'; } catch (e) {}
     var L = function (en, p) { return pt ? p : en; };
     var c = pt ? COPY.pt : COPY.en;
-    var pill = function (on) { return 'min-height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:13px;cursor:pointer;' + (on ? 'background:' + GOLD + ';color:#05161A;' : 'background:transparent;color:' + SLATE + ';'); };
+    var pill = function (on) { return 'min-height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:13px;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#071533;' : 'background:transparent;color:' + SLATE + ';'); };
     var tagStyle = function (kind) {
-      var m = kind === 'ai' ? 'background:' + GOLD + ';color:#05161A;' : kind === 'data' ? 'background:transparent;color:' + CREAM + ';border:1px solid #0C7075;' : 'background:#0E4A4F;color:#CFE0E6;';
+      var m = kind === 'ai' ? 'background:' + ACCENT + ';color:#071533;' : kind === 'data' ? 'background:transparent;color:' + CREAM + ';border:1px solid #1579E6;' : 'background:#16386B;color:#DCEEFF;';
       return "font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 9px;white-space:nowrap;" + m;
     };
-    var stepBox = function (hi) { return 'display:flex;align-items:flex-start;gap:12px;border-radius:14px;padding:12px 14px;background:#05161A;border:1px solid ' + (hi ? GOLD : '#0E4A4F'); };
+    var stepBox = function (hi) { return 'display:flex;align-items:flex-start;gap:12px;border-radius:14px;padding:12px 14px;background:#071533;border:1px solid ' + (hi ? ACCENT : '#16386B'); };
     var tagName = function (kind) { return kind === 'ai' ? L('AI', 'IA') : kind === 'data' ? L('Data', 'Dados') : L('Automation', 'Automação'); };
 
     var WORKS = [
@@ -75,7 +75,7 @@ class Component extends DCLogic {
     var works = WORKS.map(function (w) {
       var on = self.state.work === w.id;
       return Object.assign({}, w, { on: on ? 'true' : 'false', pick: function () { self.setState({ work: w.id }); },
-        style: 'display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font:inherit;border-radius:18px;padding:18px;' + (on ? 'background:#0A3B40;border:1.5px solid ' + GOLD + ';' : 'background:#072E33;border:1.5px solid #0E4A4F;') });
+        style: 'display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font:inherit;border-radius:18px;padding:18px;' + (on ? 'background:#0D3E7C;border:1.5px solid ' + ACCENT + ';' : 'background:#0A1F44;border:1.5px solid #16386B;') });
     });
 
     var TABS = [
@@ -90,12 +90,12 @@ class Component extends DCLogic {
     var tabs = TABS.map(function (t) {
       var on = t.id === self.state.tab;
       return { label: t.label, on: on ? 'true' : 'false', pick: function () { self.setState({ tab: t.id }); },
-        style: 'min-height:40px;padding:0 16px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;font-weight:500;cursor:pointer;' + (on ? 'background:' + GOLD + ';color:#05161A;border:1px solid ' + GOLD + ';' : 'background:transparent;color:#CFE0E6;border:1px solid #0C7075;') };
+        style: 'min-height:40px;padding:0 16px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;font-weight:500;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#071533;border:1px solid ' + ACCENT + ';' : 'background:transparent;color:#DCEEFF;border:1px solid #1579E6;') };
     });
     var flow = { title: curTab.title, status: curTab.live ? L('● Live in HostMind', '● No ar no HostMind') : L('Example flow', 'Fluxo de exemplo'),
-      statusStyle: "font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 10px;" + (curTab.live ? 'background:' + GOLD + ';color:#05161A' : 'border:1px solid #0C7075;color:#CFE0E6'),
+      statusStyle: "font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 10px;" + (curTab.live ? 'background:' + ACCENT + ';color:#071533' : 'border:1px solid #1579E6;color:#DCEEFF'),
       nodes: curTab.nodes.map(function (n, i) { var j = curTab.jevAt === i; return { num: String(i + 1), label: n, more: i < curTab.nodes.length - 1,
-        box: 'display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 12px;background:#05161A;border:1px solid ' + (j ? GOLD : '#0E4A4F') }; }) };
+        box: 'display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 12px;background:#071533;border:1px solid ' + (j ? ACCENT : '#16386B') }; }) };
 
     var hmSteps = [
       { kind: 'auto', title: L('Capture the message', 'Captura a mensagem'), text: L('An n8n workflow picks up each new Airbnb guest message and starts the flow.', 'Um workflow no n8n pega cada mensagem nova do Airbnb e inicia o fluxo.') },
@@ -105,7 +105,7 @@ class Component extends DCLogic {
       { kind: 'auto', title: L('Send or hand off', 'Envia ou passa adiante'), text: L('High confidence: sent. Low or sensitive: held and flagged for the team.', 'Confiança alta: envia. Baixa ou sensível: segura e avisa o time.') }
     ].map(function (s, i) { return Object.assign({}, s, { num: String(i + 1), tag: s.tag ? tagName(s.kind) + ' · ' + s.tag : tagName(s.kind), tagStyle: tagStyle(s.kind), box: stepBox(i === 1) }); });
 
-    var bub = function (me) { return 'max-width:86%;border-radius:14px;padding:9px 12px;font-size:14px;line-height:1.45;' + (me ? 'background:#05161A;color:' + CREAM + ';' : 'background:#E9E2D4;color:#05161A;'); };
+    var bub = function (me) { return 'max-width:86%;border-radius:14px;padding:9px 12px;font-size:14px;line-height:1.45;' + (me ? 'background:#071533;color:' + CREAM + ';' : 'background:#D6E8FA;color:#071533;'); };
     var wrap = function (me) { return 'display:flex;flex-direction:column;gap:3px;align-items:' + (me ? 'flex-end' : 'flex-start'); };
     var chat = [
       { me: false, text: L('Hi! What\'s the wifi password?', 'Oi! Qual é a senha do wifi?') },
@@ -113,7 +113,7 @@ class Component extends DCLogic {
       { me: false, text: L('Our flight lands early. Can we check in at 11am?', 'Nosso voo chega cedo. Dá para fazer check-in às 11h?') },
       { me: true, text: L('Standard check-in is 4pm because the home is cleaned between stays. We\'ll confirm early check-in on the morning of your arrival.', 'O check-in padrão é às 16h porque a casa é limpa entre estadias. Confirmamos o check-in antecipado na manhã da sua chegada.'), meta: L('RAG · high confidence · sent', 'RAG · confiança alta · enviada'), mc: '#5E6E7A' },
       { me: false, text: L('Also the pool heater isn\'t working and we paid for it.', 'E o aquecedor da piscina não está funcionando, e nós pagamos por ele.') },
-      { me: true, text: L('Handed to the guest team: a paid amenity that fails can mean a refund, so a person decides.', 'Passado para o time: um item pago que falha pode virar reembolso, então uma pessoa decide.'), meta: L('low confidence · held for team', 'confiança baixa · segurado para o time'), mc: '#B07F22' }
+      { me: true, text: L('Handed to the guest team: a paid amenity that fails can mean a refund, so a person decides.', 'Passado para o time: um item pago que falha pode virar reembolso, então uma pessoa decide.'), meta: L('low confidence · held for team', 'confiança baixa · segurado para o time'), mc: '#1579E6' }
     ].map(function (m) { return { text: m.text, meta: m.meta || '', metaColor: m.mc || '#5E6E7A', wrap: wrap(m.me), bubble: bub(m.me) }; });
 
     var lcSteps = [
@@ -122,13 +122,13 @@ class Component extends DCLogic {
       { kind: 'auto', title: L('Investigation app', 'App de investigação'), text: L('An AppSheet app turns the flags into a daily queue for 10 operators.', 'Um app no AppSheet transforma os alertas numa fila diária para 10 operadores.') }
     ].map(function (s, i) { return Object.assign({}, s, { num: String(i + 1), tag: tagName(s.kind), tagStyle: tagStyle(s.kind), box: stepBox(false) }); });
 
-    var postStyle = function (soon) { return 'display:flex;flex-direction:column;gap:14px;text-decoration:none;border-radius:20px;padding:20px;min-height:360px;box-sizing:border-box;' + (soon ? 'background:#05161A;border:1.5px dashed #0C7075;opacity:0.62;' : 'background:#072E33;border:1.5px solid #0E4A4F;'); };
+    var postStyle = function (soon) { return 'display:flex;flex-direction:column;gap:14px;text-decoration:none;border-radius:20px;padding:20px;min-height:360px;box-sizing:border-box;' + (soon ? 'background:#071533;border:1.5px dashed #1579E6;opacity:0.62;' : 'background:#0A1F44;border:1.5px solid #16386B;'); };
     var LI = 'https://www.linkedin.com/in/viniciusgavaa';
     var posts = [
       { num: 'POST 01', tag: L('live', 'no ar'), href: 'https://www.linkedin.com/feed/update/urn:li:activity:7525218036639866880/', title: L('One map, endless possibilities.', 'Um mapa, infinitas possibilidades.'), text: L('Why drawing a process makes it obvious, and how one map turned into an AI agent and a whole new process.', 'Por que desenhar um processo deixa tudo mais claro, e como um mapa virou um agente de IA e um processo novo.'), art: '● Magic Kingdom   12 min\n● Epcot            9 min\n● Universal       21 min\n✈ MCO             24 min', soon: false },
       { num: 'POST 02', tag: L('live', 'no ar'), href: 'https://lnkd.in/p/g_waVHsS', title: L('An army of AI agents? It\'s a bunch of folders.', 'Um exército de agentes de IA? É um monte de pastas.'), text: L('Each agent is a folder with four text files: context, instructions, rules and examples. That\'s your first agent.', 'Cada agente é uma pasta com quatro arquivos de texto: contexto, instruções, regras e exemplos. Pronto, seu primeiro agente.'), art: 'agentes/\n└ coordenador/\n   ├ contexto.md\n   ├ instrucoes.md\n   ├ regras.md\n   └ exemplos.md', soon: false },
       { num: 'POST 03', tag: L('live', 'no ar'), href: 'https://lnkd.in/p/ePKwiQYC', title: L('The veteran knows how. The skill teaches the agent.', 'O veterano sabe resolver. A skill ensina o agente.'), text: L('Take what lives in one person\'s head and write it once, so every agent does it the same way. Then test it against real cases.', 'Tirar da cabeça de uma pessoa o que só ela sabe e escrever uma vez, pra todo agente fazer do mesmo jeito. Depois, testar com casos reais.'), art: 'skills/\n└ entrega-cep-restrito/\n   ├ SKILL.md\n   │  nome · quando usar\n   │  passo a passo\n   └ tabela-ceps.xlsx', soon: false }
-    ].map(function (p) { return Object.assign({}, p, { style: postStyle(p.soon), artOp: '1', ctaColor: p.soon ? SLATE : GOLD, cta: p.soon ? L('Follow on LinkedIn to get it ↗', 'Me siga no LinkedIn para receber ↗') : L('Read on LinkedIn ↗', 'Ler no LinkedIn ↗') }); });
+    ].map(function (p) { return Object.assign({}, p, { style: postStyle(p.soon), artOp: '1', ctaColor: p.soon ? SLATE : ACCENT, cta: p.soon ? L('Follow on LinkedIn to get it ↗', 'Me siga no LinkedIn para receber ↗') : L('Read on LinkedIn ↗', 'Ler no LinkedIn ↗') }); });
 
     var JOBS = [
       { when: L('Aug 2026 – Present', 'ago 2026 – atual'), company: 'Master Vacation Homes', logo: 'assets/master-vacation-homes.png', logoBg: '#0A0A0A', logoFit: 'cover', role: L('AI Implementation Consultant (Remote U.S.)', 'Consultor de Implementação de IA (remoto, EUA)'), text: L('I lead AI and workflow automation implementations for guest operations, owning the full cycle from process mapping to production. That includes a RAG agent that answers guests and knows when to hand the conversation to the team, and a redesigned lost-and-found process on n8n.', 'Lidero implementações de IA e automação para a operação de hóspedes, do mapeamento do processo à produção. Isso inclui um agente com RAG que responde hóspedes e sabe quando passar a conversa para o time, e o processo de achados e perdidos redesenhado no n8n.') },
@@ -140,7 +140,7 @@ class Component extends DCLogic {
     var jobs = JOBS.map(function (j, i) {
       var open = self.state.job === i;
       return Object.assign({}, j, { isOpen: open, open: open ? 'true' : 'false', icon: open ? '−' : '+', pick: function () { self.setState({ job: open ? -1 : i }); },
-        style: 'display:flex;align-items:flex-start;gap:16px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:' + (open ? '#072E33' : 'transparent') + ';border:0;border-bottom:1px solid #0E4A4F;border-radius:' + (open ? '14px' : '0') + ';padding:16px 14px' });
+        style: 'display:flex;align-items:flex-start;gap:16px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:' + (open ? '#0A1F44' : 'transparent') + ';border:0;border-bottom:1px solid #16386B;border-radius:' + (open ? '14px' : '0') + ';padding:16px 14px' });
     });
 
     var cur = CMDS.filter(function (x) { return x.id === self.state.cmd; })[0];
@@ -151,7 +151,7 @@ class Component extends DCLogic {
       pipe: [
         { n: '01', title: L('Map the process', 'Mapear o processo'), text: L('Discovery with the people who run it', 'Discovery com quem faz o processo'), tag: L('discovery', 'discovery'), dot: CREAM },
         { n: '02', title: L('Automate the rules', 'Automatizar as regras'), text: L('Fixed steps in n8n, easy to audit', 'Passos fixos no n8n, fáceis de auditar'), tag: 'n8n', dot: CREAM },
-        { n: '03', title: L('Add AI where it decides', 'Pôr IA onde ela decide'), text: L('RAG and a confidence check', 'RAG e checagem de confiança'), tag: 'RAG · LLM', dot: GOLD },
+        { n: '03', title: L('Add AI where it decides', 'Pôr IA onde ela decide'), text: L('RAG and a confidence check', 'RAG e checagem de confiança'), tag: 'RAG · LLM', dot: ACCENT },
         { n: '04', title: L('Go live with the team', 'Entrar no ar com o time'), text: L('UAT, training and iteration', 'UAT, treinamento e ajustes'), tag: 'go-live', dot: CREAM }
       ],
       stats: [
@@ -184,14 +184,14 @@ class Component extends DCLogic {
       ],
       skills: ['n8n', 'LangChain', 'RAG', 'LLMs', 'Prompt engineering', 'Claude Code', 'APIs', 'Python', 'SQL', 'BigQuery', 'Looker Studio', 'Power BI', L('Discovery workshops', 'Workshops de discovery'), L('Process mapping', 'Mapeamento de processos'), 'UAT', 'Go-live', 'Jira', 'Scrum', 'TMS · ERP · WMS', 'Lean Six Sigma Green Belt'],
       roadmap: [
-        { icon: '✓', color: GOLD, t: L('Knowledge base with my background and projects', 'Base de conhecimento com minha trajetória e projetos') },
-        { icon: '✓', color: GOLD, t: L('Quick commands', 'Comandos rápidos') },
+        { icon: '✓', color: ACCENT, t: L('Knowledge base with my background and projects', 'Base de conhecimento com minha trajetória e projetos') },
+        { icon: '✓', color: ACCENT, t: L('Quick commands', 'Comandos rápidos') },
         { icon: '◐', color: CREAM, t: L('Free-form chat with RAG · in progress', 'Chat livre com RAG · em andamento') },
         { icon: '○', color: SLATE, t: L('/skill.md for other agents to read · coming soon', '/skill.md para outros agentes lerem · em breve') }
       ],
       askText: cur.label, answerText: pt ? cur.pt : cur.en,
       cmds: CMDS.map(function (x) { var on = x.id === self.state.cmd; return { label: x.label, pick: function () { self.setState({ cmd: x.id }); },
-        style: 'min-height:40px;padding:0 14px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:13px;cursor:pointer;' + (on ? 'background:' + GOLD + ';color:#05161A;border:1px solid ' + GOLD + ';' : 'background:transparent;color:#CFE0E6;border:1px solid #0C7075;') }; })
+        style: 'min-height:40px;padding:0 14px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:13px;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#071533;border:1px solid ' + ACCENT + ';' : 'background:transparent;color:#DCEEFF;border:1px solid #1579E6;') }; })
     };
   }
 }
@@ -247,7 +247,7 @@ class Component extends DCLogic {
     const mins = (p, d) => Math.round(Math.hypot(d.x - p.x, d.y - p.y) * 0.055) + 5;
     const routes = DEST.map((d, i) => ({
       d: curve(P.x, P.y, d.x, d.y, d.kind === 'air' ? -0.12 : (i % 2 ? 0.14 : -0.1)),
-      color: d.kind === 'air' ? '#F6F1E9' : '#E8C373',
+      color: d.kind === 'air' ? '#EAF6FF' : '#B9DEFF',
       dash: d.kind === 'air' ? '7 7' : 'none'
     }));
     const dests = DEST.map((d) => {
@@ -264,8 +264,8 @@ class Component extends DCLogic {
     const pins = PROPS.map((p, i) => ({
       name: p.name, left: (p.x / 10) + '%', top: (p.y / 6.4) + '%',
       size: i === sel ? '16px' : (p.hub ? '14px' : '11px'),
-      fill: i === sel ? '#F6F1E9' : (p.hub ? '#E8C373' : '#D9A441'),
-      glow: i === sel ? '0 0 0 4px rgba(217,164,65,0.45), 0 0 18px rgba(217,164,65,0.6)' : '0 0 8px rgba(217,164,65,0.5)',
+      fill: i === sel ? '#EAF6FF' : (p.hub ? '#B9DEFF' : '#5BAFF9'),
+      glow: i === sel ? '0 0 0 4px rgba(91,175,249,0.45), 0 0 18px rgba(91,175,249,0.6)' : '0 0 8px rgba(91,175,249,0.5)',
       pick: () => this.setState({ sel: i, q: '' })
     }));
     const q = (this.state.q || '').toLowerCase();
@@ -337,7 +337,7 @@ class Component extends DCLogic {
     const top = STORES.map((s, i) => ({
       name: s.name, sales: s.sales, salesLabel: money(s.sales),
       bar: Math.round(100 * s.sales / max) + '%',
-      rowBg: i === sel ? '#072E33' : 'transparent',
+      rowBg: i === sel ? '#0A1F44' : 'transparent',
       pick: () => this.setState({ sel: i })
     })).sort((a, b) => b.sales - a.sales).slice(0, 3);
     const tSales = STORES.reduce((a, s) => a + s.sales, 0);
@@ -361,7 +361,7 @@ class Component extends DCLogic {
       sel: {
         name: S.name, dist: dist,
         growth: (S.growth > 0 ? '+' : '') + S.growth + '%',
-        growthColor: S.growth >= 0 ? '#E8C373' : '#F0997B'
+        growthColor: S.growth >= 0 ? '#B9DEFF' : '#F0997B'
       },
       routes: routes, pins: pins, top: top, kpis: kpis, cardRows: cardRows
     };
@@ -413,7 +413,7 @@ class Component extends DCLogic {
     });
     const pins = REGIONS.map((r, i) => ({
       name: r.name, otif: r.otif, color: colorOf(r),
-      fill: i === sel ? colorOf(r) : '#030F12',
+      fill: i === sel ? colorOf(r) : '#040D22',
       left: (r.x / 10) + '%', top: (r.y / 6.4) + '%',
       size: i === sel ? '18px' : '12px',
       lx: r.side === 'right' ? '34px' : 'auto', rx: r.side === 'left' ? '34px' : 'auto',
