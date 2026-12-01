@@ -52,7 +52,7 @@ class Component extends DCLogic {
     super(props);
     var lang = 'en';
     try { var saved = window.localStorage.getItem('vg-lang'); if (saved === 'pt' || saved === 'en') lang = saved; else if ((navigator.language || '').toLowerCase().indexOf('pt') === 0) lang = 'pt'; } catch (e) {}
-    this.state = { lang: lang, work: 'hm', tab: 'hosp', cmd: 'summary', job: 0, hmCase: 'room' };
+    this.state = { lang: lang, work: 'hm', tab: 'hosp', cmd: 'summary', job: 0, hmCase: 'room', lcCase: 'mis' };
   }
   setLang(l) { try { window.localStorage.setItem('vg-lang', l); } catch (e) {} this.setState({ lang: l }); }
   renderVals() {
@@ -147,6 +147,47 @@ class Component extends DCLogic {
       { kind: 'auto', title: L('Investigation app', 'App de investigação'), text: L('An AppSheet app turns the flags into a daily queue for 10 operators.', 'Um app no AppSheet transforma os alertas numa fila diária para 10 operadores.') }
     ].map(function (s, i) { return Object.assign({}, s, { num: String(i + 1), tag: tagName(s.kind), tagStyle: tagStyle(s.kind), box: stepBox(false) }); });
 
+    // LostCheck drawn like HostMind: missing flag -> pipeline -> verdict, with the layers it runs through underneath.
+    var LC_CASES = [
+      { id: 'mis', label: L('Wrongly flagged', 'Marcado errado'),
+        input: L('PKG 4471 · no scan for 48h → flagged as missing', 'PCT 4471 · sem bipe há 48h → marcado como extraviado'),
+        verdict: L('Scanned at the hub this morning. Back on a route, no loss and no operator time.', 'Bipado no hub hoje cedo. Volta pra rota, sem perda e sem tempo de operador.'),
+        meta: L('rule: later scan found → cleared', 'regra: bipe posterior encontrado → liberado'), loss: false, on: ['raw', 'clean', 'rules'] },
+      { id: 'loss', label: L('Real loss', 'Perda real'),
+        input: L('PKG 5218 · no scan for 5 days → flagged as missing', 'PCT 5218 · sem bipe há 5 dias → marcado como extraviado'),
+        verdict: L('No later scan in any layer. Goes to the daily queue for an operator to investigate.', 'Nenhum bipe depois em nenhuma camada. Vai pra fila do dia para um operador investigar.'),
+        meta: L('rule: no scan anywhere → investigate', 'regra: sem bipe em lugar nenhum → investigar'), loss: true, on: ['rules', 'queue', 'ops'] }
+    ];
+    var lcCur = LC_CASES.filter(function (x) { return x.id === self.state.lcCase; })[0] || LC_CASES[0];
+    var LC_NODES = [
+      { id: 'raw', icon: 'RAW', name: L('Raw layer', 'Camada bruta'), sub: 'Python · SQL', text: L('Every scan of the day, exactly as it arrives.', 'Todo bipe do dia, do jeito que chega.') },
+      { id: 'clean', icon: 'CLN', name: L('Clean layer', 'Camada tratada'), sub: 'SQL', text: L('One row per package, duplicates and noise removed.', 'Uma linha por pacote, sem duplicado nem ruído.') },
+      { id: 'rules', icon: 'RUL', name: L('Exception rules', 'Regras de exceção'), sub: L('the filter', 'o filtro'), text: L('Separate a real loss from a package wrongly flagged as missing.', 'Separam perda real de pacote marcado errado como extraviado.') },
+      { id: 'queue', icon: 'APP', name: L('Daily queue', 'Fila do dia'), sub: 'AppSheet', text: L('Only what needs a person, as one list each morning.', 'Só o que precisa de uma pessoa, numa lista por manhã.') },
+      { id: 'ops', icon: 'OPS', name: L('10 operators', '10 operadores'), sub: L('person in the loop', 'pessoa no circuito'), text: L('Investigate and close each case in the app.', 'Investigam e fecham cada caso no app.') }
+    ];
+    var lcNodes = LC_NODES.map(function (n) {
+      var on = lcCur.on.indexOf(n.id) >= 0, warn = on && lcCur.loss && n.id === 'ops';
+      var checked = !on && (n.id === 'raw' || n.id === 'clean'); // every flag goes through the data layers first
+      var col = warn ? '#F0997B' : ACCENT;
+      return { icon: n.icon, name: n.name, sub: n.sub, text: n.text,
+        box: 'position:relative;display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:14px;transition:opacity .2s,border-color .2s;' + (on ? 'background:#16207A;border:1.5px solid ' + col + ';opacity:1;' : checked ? 'background:#0C1233;border:1.5px dashed ' + ACCENT + ';opacity:0.85;' : 'background:#050818;border:1.5px solid #232C5E;opacity:0.5;'),
+        iconStyle: "align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;border-radius:8px;padding:3px 7px;" + (on ? 'background:' + col + ';color:#050818;' : 'background:#232C5E;color:#E8ECFF;'),
+        stub: 'hm-stub' + (on || checked ? (warn ? ' hm-warn' : ' hm-on') : '') };
+    });
+    var lcCases = LC_CASES.map(function (x) { var on = x.id === lcCur.id; return { label: x.label, pick: function () { self.setState({ lcCase: x.id }); }, pressed: on ? 'true' : 'false',
+      style: 'min-height:40px;padding:0 14px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#050818;border:1px solid ' + ACCENT + ';font-weight:600;' : 'background:transparent;color:#E8ECFF;border:1px solid #2546F5;') }; });
+    var lcOut = { input: lcCur.input, verdict: lcCur.verdict, meta: lcCur.meta,
+      flow: L('How a missing flag goes through LostCheck', 'Como um alerta de extravio passa pelo LostCheck'),
+      inTitle: L('Missing flag', 'Alerta de extravio'), inTag: L('daily scan', 'bipe diário'),
+      agentTag: L('daily pipeline', 'pipeline diário'),
+      agentRules: L('raw → clean → report · runs every morning · flags only real exceptions', 'bruta → tratada → relatório · roda toda manhã · só marca exceção de verdade'),
+      portA: 'Python · SQL', portB: L('rules', 'regras'), portC: 'AppSheet',
+      outTitle: L('Verdict', 'Veredito'),
+      outLabel: lcCur.loss ? L('to the investigation queue', 'vai pra fila de investigação') : L('cleared automatically', 'liberado sozinho'),
+      outStyle: "align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 10px;" + (lcCur.loss ? 'background:#F0997B;color:#050818;' : 'background:' + ACCENT + ';color:#050818;'),
+      verdictBox: 'border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;' + (lcCur.loss ? 'background:#FBE3DA;color:#5A2516;' : 'background:#FFFFFF;color:#050818;') };
+
     var postStyle = function (soon) { return 'display:flex;flex-direction:column;gap:14px;text-decoration:none;border-radius:20px;padding:20px;min-height:360px;box-sizing:border-box;' + (soon ? 'background:#050818;border:1.5px dashed #2546F5;opacity:0.62;' : 'background:#0C1233;border:1.5px solid #232C5E;'); };
     var LI = 'https://www.linkedin.com/in/viniciusgavaa';
     var posts = [
@@ -194,7 +235,7 @@ class Component extends DCLogic {
       ],
       hmNodes: hmNodes, hmCases: hmCases, hm: hmOut,
       tabs: tabs, flow: flow, isHosp: this.state.tab === 'hosp', isSales: this.state.tab === 'sales', isOps: this.state.tab === 'ops',
-      lcSteps: lcSteps,
+      lcSteps: lcSteps, lcNodes: lcNodes, lcCases: lcCases, lc: lcOut,
       lcResults: [
         { v: '−90%', l: L('misclassified packages (200+ to under 20 a day)', 'pacotes marcados errado (de 200+ para menos de 20 por dia)') },
         { v: '−22%', l: L('losses', 'perdas') },

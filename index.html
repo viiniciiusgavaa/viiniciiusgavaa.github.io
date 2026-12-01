@@ -183,27 +183,53 @@
 </sc-if>
 
 <sc-if value="{{isLc}}" hint-placeholder-val="{{false}}">
-<div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 22px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 620px">
 <span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FFFFFF; border: 1px solid #2546F5; border-radius: 999px; padding: 3px 10px">Cainiao (Alibaba Group) · 2024–25</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">LostCheck</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #E8ECFF"><span style="color: #4A6BFF; font-weight: 600">{{c.problem}}</span> {{c.lcProblem}}</p>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{lcSteps}}" as="s" hint-placeholder-count="3">
-<div style="{{s.box}}">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4A6BFF; width: 20px">{{s.num}}</span>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 15px; font-weight: 600">{{s.title}}</span><span style="font-size: 13px; color: #9AA6D6; line-height: 1.5">{{s.text}}</span></span>
-<span style="{{s.tagStyle}}">{{s.tag}}</span>
-</div>
-</sc-for>
-</div>
 <p style="margin: 0; font-size: 14px; color: #9AA6D6"><span style="color: #FFFFFF; font-weight: 600">{{c.myRole}}</span> {{c.lcRole}}</p>
 </div>
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-content: start; flex: 1 1 420px; max-width: 520px">
 <sc-for list="{{lcResults}}" as="r" hint-placeholder-count="3">
-<div style="background: #050818; border: 1px solid #232C5E; border-radius: 16px; padding: 18px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: #4A6BFF">{{r.v}}</div><div style="font-size: 14px; color: #9AA6D6">{{r.l}}</div></div>
+<div style="background: #050818; border: 1px solid #232C5E; border-radius: 14px; padding: 12px 14px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #4A6BFF">{{r.v}}</div><div style="font-size: 12px; color: #9AA6D6; line-height: 1.35">{{r.l}}</div></div>
 </sc-for>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9AA6D6">Python · SQL · AppSheet</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA6D6">{{lc.flow}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{lcCases}}" as="lx" hint-placeholder-count="2"><button type="button" onClick="{{lx.pick}}" aria-pressed="{{lx.pressed}}" style="{{lx.style}}">{{lx.label}}</button></sc-for></div>
+</div>
+<div class="hm-canvas">
+<div class="hm-top">
+<div class="hm-msg" style="background: #0C1233; border: 1.5px solid #232C5E; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 7px; background: #232C5E; color: #4A6BFF; display: flex; align-items: center; justify-content: center; font-size: 13px">!</span>{{lc.inTitle}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA6D6; border: 1px solid #232C5E; border-radius: 999px; padding: 2px 8px">{{lc.inTag}}</span></div>
+<div style="background: #E8ECFF; color: #050818; border-radius: 12px; padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.5">{{lc.input}}</div>
+</div>
+<div class="hm-arrow hm-a1" aria-hidden="true">→</div>
+<div class="hm-agent" style="background: #0C1233; border: 2px solid #FFFFFF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700"><span style="width: 30px; height: 30px; border-radius: 8px; background: #FFFFFF; color: #050818; display: flex; align-items: center; justify-content: center; font-size: 15px">⌕</span>LostCheck</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #050818; background: #4A6BFF; border-radius: 999px; padding: 2px 8px">{{lc.agentTag}}</span></div>
+<div style="background: #050818; border: 1px solid #2546F5; border-radius: 12px; padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5; color: #E8ECFF">{{lc.agentRules}}</div>
+<div style="display: flex; justify-content: space-between; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA6D6"><span>{{lc.portA}}</span><span>{{lc.portB}}</span><span>{{lc.portC}}</span></div>
+</div>
+<div class="hm-arrow hm-a2" aria-hidden="true">→</div>
+<div class="hm-reply" style="background: #0C1233; border: 1.5px solid #232C5E; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 7px; background: #232C5E; color: #4A6BFF; display: flex; align-items: center; justify-content: center; font-size: 13px">✓</span>{{lc.outTitle}}</div>
+<span style="{{lc.outStyle}}">{{lc.outLabel}}</span>
+<div style="{{lc.verdictBox}}">{{lc.verdict}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA6D6">{{lc.meta}}</div>
+</div>
+</div>
+<div class="hm-trunk" aria-hidden="true"></div>
+<div class="hm-subs">
+<sc-for list="{{lcNodes}}" as="n" hint-placeholder-count="5">
+<div style="{{n.box}}"><span class="{{n.stub}}" aria-hidden="true"></span><span style="{{n.iconStyle}}">{{n.icon}}</span><div style="display: flex; flex-direction: column"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">{{n.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9AA6D6">{{n.sub}}</span></div><span style="font-size: 13px; line-height: 1.45; color: #E8ECFF">{{n.text}}</span></div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: #9AA6D6"><span>{{c.chatFoot}}</span><span style="font-family: 'JetBrains Mono', monospace">Python · SQL · AppSheet</span></div>
 </div>
 </div>
 </sc-if>
