@@ -9,7 +9,7 @@ var COPY = {
     ctaWork: 'See it in action', navMap: 'Map', mapEyebrow: 'See it in action', hookMap: 'This map powers HostMind. See how it works', hookWork: 'Want to build something like this? Start here', panelTitle: 'How I implement', live: 'HostMind · live', panelNote: 'The same cycle behind every project on this page.',
     workEyebrow: 'Behind the map', workTitle: 'Two projects, real numbers', workLede: 'An AI agent in production with a person in the loop, and a data pipeline that cut losses. Pick one.',
     inProd: 'In production', hmLede: 'AI guest-messaging agent for a U.S. vacation rental operation. It reuses the team\'s approved Quick Replies when they fit, answers the rest from the company\'s own rules, and hands the conversation to a person when it isn\'t sure.',
-    hmFlow: 'How HostMind works · pick a message', chatTitle: 'guest messaging · airbnb', chatNote: 'illustrative', hmIn: 'Guest message', hmAgentTag: 'AI agent', hmOutTitle: 'Reply', hmPortA: 'FAQ · RAG', hmPortB: 'skills', hmPortC: 'confidence · guardrail', hmInTag: 'Airbnb chat', hmHuman: 'I review and send. My fixes become new rules, and the day\'s questions go into the FAQ at night.', chatFoot: 'Names and details are illustrative. The company and its data are anonymized.',
+    hmFlow: 'How HostMind works · pick a message', chatTitle: 'guest messaging · airbnb', chatNote: 'illustrative', hmIn: 'Guest message', hmAgentTag: 'AI agent', hmOutTitle: 'Reply', hmPortA: 'Jev · RAG', hmPortB: 'skills', hmPortC: 'confidence · guardrail', hmInTag: 'Airbnb chat', hmHuman: 'I review and send. My fixes become new rules, and the day\'s questions go into the FAQ at night.', chatFoot: 'Names and details are illustrative. The company and its data are anonymized.',
     mapTitle: 'One map, three businesses', mapLede: 'The same interactive map with only the data swapped: travel time to the parks, sales by store, or SLA by region. Click the pins. Fictional data.',
     mapPowers: 'What this map powers', jevNote: 'Step highlighted in blue = AI confidence check. The flow only acts on its own when it is sure; otherwise a person decides.',
     problem: 'Problem.', lcProblem: 'More than 200 packages a day were being marked as missing when many were not, inflating losses and daily exposure.',
@@ -28,7 +28,7 @@ var COPY = {
     ctaWork: 'Veja funcionando', navMap: 'Mapa', mapEyebrow: 'Veja funcionando', hookMap: 'Este mapa alimenta o HostMind. Veja como funciona', hookWork: 'Quer construir algo assim? Comece por aqui', panelTitle: 'Como eu implemento', live: 'HostMind · no ar', panelNote: 'O mesmo ciclo por trás de cada projeto desta página.',
     workEyebrow: 'Por trás do mapa', workTitle: 'Dois projetos, números reais', workLede: 'Um agente de IA em produção, com uma pessoa acompanhando, e um pipeline de dados que cortou perdas. Escolha um.',
     inProd: 'Em produção', hmLede: 'Agente de IA que responde hóspedes de uma operação de aluguel por temporada nos EUA. Reaproveita as respostas rápidas aprovadas pelo time quando servem, responde o resto com as regras da própria empresa e passa a conversa para uma pessoa quando não tem certeza.',
-    hmFlow: 'Como o HostMind funciona · escolha uma mensagem', chatTitle: 'mensagens de hóspedes · airbnb', chatNote: 'ilustrativo', hmIn: 'Mensagem do hóspede', hmAgentTag: 'agente de IA', hmOutTitle: 'Resposta', hmPortA: 'FAQ · RAG', hmPortB: 'skills', hmPortC: 'confiança · guardrail', hmInTag: 'chat do Airbnb', hmHuman: 'Eu reviso e envio. Minhas correções viram regras novas, e as perguntas do dia entram no FAQ à noite.', chatFoot: 'Nomes e detalhes são ilustrativos. A empresa e os dados estão anonimizados.',
+    hmFlow: 'Como o HostMind funciona · escolha uma mensagem', chatTitle: 'mensagens de hóspedes · airbnb', chatNote: 'ilustrativo', hmIn: 'Mensagem do hóspede', hmAgentTag: 'agente de IA', hmOutTitle: 'Resposta', hmPortA: 'Jev · RAG', hmPortB: 'skills', hmPortC: 'confiança · guardrail', hmInTag: 'chat do Airbnb', hmHuman: 'Eu reviso e envio. Minhas correções viram regras novas, e as perguntas do dia entram no FAQ à noite.', chatFoot: 'Nomes e detalhes são ilustrativos. A empresa e os dados estão anonimizados.',
     mapTitle: 'Um mapa, três negócios', mapLede: 'O mesmo mapa interativo, trocando só os dados: tempo até os parques, vendas por loja ou SLA por região. Clique nos pinos. Dados fictícios.',
     mapPowers: 'O que este mapa alimenta', jevNote: 'Etapa em azul = checagem de confiança da IA. O fluxo só age sozinho quando tem certeza; senão, uma pessoa decide.',
     problem: 'Problema.', lcProblem: 'Mais de 200 pacotes por dia eram marcados como extraviados sem estarem, inflando as perdas e a exposição diária.',
@@ -102,23 +102,23 @@ class Component extends DCLogic {
       { id: 'wifi', label: L('Wifi password', 'Senha do wifi'),
         msg: L('Hi! What\'s the wifi password?', 'Oi! Qual é a senha do wifi?'),
         reply: L('Hi Sarah! The wifi network and password are on the card by the TV and in your check-in instructions. Enjoy your stay!', 'Oi, Sarah! A rede e a senha do wifi estão no cartão ao lado da TV e nas instruções de check-in. Aproveite a estadia!'),
-        meta: L('fast path · FAQ · accuracy 97%', 'caminho rápido · FAQ · assertividade 97%'), stop: false, on: ['faq', 'conf'] },
+        meta: L('Jev: Quick Reply fits · accuracy 97%', 'Jev: resposta rápida serve · assertividade 97%'), stop: false, on: ['faq', 'conf'] },
       { id: 'room', label: L('Game room', 'Game room'),
         msg: L('Does the house have a game room?', 'A casa tem game room?'),
         reply: L('Yes! The home has a game room on the ground floor. You\'ll find the details in your check-in instructions.', 'Sim! A casa tem game room no térreo. Os detalhes estão nas instruções de check-in.'),
-        meta: L('RAG · homes base · accuracy 94%', 'RAG · base de casas · assertividade 94%'), stop: false, on: ['rag', 'conf'] },
+        meta: L('Jev: no Quick Reply → RAG · homes base · 94%', 'Jev: sem resposta rápida → RAG · base de casas · 94%'), stop: false, on: ['rag', 'conf'] },
       { id: 'visit', label: L('Resort visitor', 'Visita no resort'),
         msg: L('Can my cousin visit us at the resort for the day?', 'Meu primo pode visitar a gente no resort durante o dia?'),
         reply: L('Day visitors are welcome. The resort asks for their name at the gate in advance, so send it to us and we\'ll register it.', 'Visitas de um dia são bem-vindas. O resort pede o nome na portaria com antecedência, então manda pra gente que fazemos o cadastro.'),
-        meta: L('RAG · resort rules · score 52 → reviewed → 78%', 'RAG · regras do resort · nota 52 → revisada → 78%'), stop: false, on: ['rag', 'conf'] },
+        meta: L('Jev: no Quick Reply → RAG · resort rules · 52 → reviewed → 78%', 'Jev: sem resposta rápida → RAG · regras do resort · 52 → revisada → 78%'), stop: false, on: ['rag', 'conf'] },
       { id: 'pool', label: L('Pool heater broken', 'Aquecedor quebrado'),
         msg: L('The pool heater isn\'t working and we paid for it.', 'O aquecedor da piscina não está funcionando, e nós pagamos por ele.'),
         reply: L('FOR VINICIUS: paid pool heat not working, possible refund. Open a maintenance job and approve compensation.', 'PARA VINICIUS: aquecedor pago com defeito, possível reembolso. Abrir job de manutenção e aprovar compensação.'),
-        meta: L('skills: maintenance + compensation · guardrail', 'skills: manutenção + compensação · guardrail'), stop: true, on: ['skills', 'guard'] }
+        meta: L('Jev: no Quick Reply → skills: maintenance + compensation · guardrail', 'Jev: sem resposta rápida → skills: manutenção + compensação · guardrail'), stop: true, on: ['skills', 'guard'] }
     ];
     var hmCur = HM_CASES.filter(function (x) { return x.id === self.state.hmCase; })[0] || HM_CASES[1];
     var HM_NODES = [
-      { id: 'faq', icon: 'FAQ', name: 'FAQ', sub: L('fast path', 'caminho rápido'), text: L('Wifi, check-in, towels, payments: answered straight from the FAQ.', 'Wifi, check-in, toalhas, pagamentos: responde direto do FAQ.') },
+      { id: 'faq', icon: 'JEV', name: 'Jev', sub: L('approved Quick Replies', 'respostas rápidas aprovadas'), text: L('Checks if a reply the team already approved fits. Fits: uses it as is. Doesn\'t: goes on to RAG or a skill.', 'Vê se uma resposta que o time já aprovou serve. Serve: usa como está. Não serve: segue pro RAG ou pra uma skill.') },
       { id: 'rag', icon: 'RAG', name: 'RAG', sub: L('company rules', 'regras da empresa'), text: L('Finds the right rule for that home or resort, with the source.', 'Acha a regra certa daquela casa ou resort, com a fonte.') },
       { id: 'skills', icon: 'SKL', name: 'Skills', sub: L('step by step', 'passo a passo'), text: L('Maintenance, lost and found, compensation.', 'Manutenção, achados e perdidos, compensação.') },
       { id: 'conf', icon: '%', name: L('Confidence', 'Confiança'), sub: L('score + self-check', 'nota + revisão'), text: L('Starts at 100 and loses points without a source. Below 60, it reviews itself.', 'Começa em 100 e perde pontos sem fonte. Abaixo de 60, revisa a própria resposta.') },
@@ -126,11 +126,12 @@ class Component extends DCLogic {
     ];
     var hmNodes = HM_NODES.map(function (n) {
       var on = hmCur.on.indexOf(n.id) >= 0, warn = on && n.id === 'guard';
+      var checked = !on && n.id === 'faq'; // Jev always looks first, even when no Quick Reply fits
       var col = warn ? '#F0997B' : ACCENT;
       return { icon: n.icon, name: n.name, sub: n.sub, text: n.text,
-        box: 'position:relative;display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:14px;transition:opacity .2s,border-color .2s;' + (on ? 'background:#0D3E7C;border:1.5px solid ' + col + ';opacity:1;' : 'background:#071533;border:1.5px solid #16386B;opacity:0.5;'),
+        box: 'position:relative;display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:14px;transition:opacity .2s,border-color .2s;' + (on ? 'background:#0D3E7C;border:1.5px solid ' + col + ';opacity:1;' : checked ? 'background:#0A1F44;border:1.5px dashed ' + ACCENT + ';opacity:0.85;' : 'background:#071533;border:1.5px solid #16386B;opacity:0.5;'),
         iconStyle: "align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;border-radius:8px;padding:3px 7px;" + (on ? 'background:' + col + ';color:#071533;' : 'background:#16386B;color:#DCEEFF;'),
-        stub: 'hm-stub' + (on ? (warn ? ' hm-warn' : ' hm-on') : '') };
+        stub: 'hm-stub' + (on || checked ? (warn ? ' hm-warn' : ' hm-on') : '') };
     });
     var hmCases = HM_CASES.map(function (x) { var on = x.id === hmCur.id; return { label: x.label, pick: function () { self.setState({ hmCase: x.id }); }, pressed: on ? 'true' : 'false',
       style: 'min-height:40px;padding:0 14px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#071533;border:1px solid ' + ACCENT + ';font-weight:600;' : 'background:transparent;color:#DCEEFF;border:1px solid #1579E6;') }; });
