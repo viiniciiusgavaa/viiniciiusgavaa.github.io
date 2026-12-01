@@ -9,7 +9,7 @@ var COPY = {
     ctaWork: 'See it in action', navMap: 'Map', mapEyebrow: 'See it in action', hookMap: 'This map powers HostMind. See how it works', hookWork: 'Want to build something like this? Start here', panelTitle: 'How I implement', live: 'HostMind · live', panelNote: 'The same cycle behind every project on this page.',
     workEyebrow: 'Behind the map', workTitle: 'Two projects, real numbers', workLede: 'An AI agent in production with a person in the loop, and a data pipeline that cut losses. Pick one.',
     inProd: 'In production', hmLede: 'AI guest-messaging agent for a U.S. vacation rental operation. It reuses the team\'s approved Quick Replies when they fit, answers the rest from the company\'s own rules, and hands the conversation to a person when it isn\'t sure.',
-    hmFlow: 'How HostMind works · pick a message', chatTitle: 'guest messaging · airbnb', chatNote: 'illustrative', hmIn: 'Guest message', hmAgentTag: 'AI agent', hmOutTitle: 'Reply', hmPortA: 'model · memory', hmPortB: 'Jev · RAG', hmPortC: 'confidence', chatFoot: 'Names and details are illustrative. The company and its data are anonymized.',
+    hmFlow: 'How HostMind works · pick a message', chatTitle: 'guest messaging · airbnb', chatNote: 'illustrative', hmIn: 'Guest message', hmAgentTag: 'AI agent', hmOutTitle: 'Reply', hmPortA: 'FAQ · RAG', hmPortB: 'skills', hmPortC: 'confidence · guardrail', hmInTag: 'Airbnb chat', hmHuman: 'I review and send. My fixes become new rules, and the day\'s questions go into the FAQ at night.', chatFoot: 'Names and details are illustrative. The company and its data are anonymized.',
     mapTitle: 'One map, three businesses', mapLede: 'The same interactive map with only the data swapped: travel time to the parks, sales by store, or SLA by region. Click the pins. Fictional data.',
     mapPowers: 'What this map powers', jevNote: 'Step highlighted in blue = AI confidence check. The flow only acts on its own when it is sure; otherwise a person decides.',
     problem: 'Problem.', lcProblem: 'More than 200 packages a day were being marked as missing when many were not, inflating losses and daily exposure.',
@@ -28,7 +28,7 @@ var COPY = {
     ctaWork: 'Veja funcionando', navMap: 'Mapa', mapEyebrow: 'Veja funcionando', hookMap: 'Este mapa alimenta o HostMind. Veja como funciona', hookWork: 'Quer construir algo assim? Comece por aqui', panelTitle: 'Como eu implemento', live: 'HostMind · no ar', panelNote: 'O mesmo ciclo por trás de cada projeto desta página.',
     workEyebrow: 'Por trás do mapa', workTitle: 'Dois projetos, números reais', workLede: 'Um agente de IA em produção, com uma pessoa acompanhando, e um pipeline de dados que cortou perdas. Escolha um.',
     inProd: 'Em produção', hmLede: 'Agente de IA que responde hóspedes de uma operação de aluguel por temporada nos EUA. Reaproveita as respostas rápidas aprovadas pelo time quando servem, responde o resto com as regras da própria empresa e passa a conversa para uma pessoa quando não tem certeza.',
-    hmFlow: 'Como o HostMind funciona · escolha uma mensagem', chatTitle: 'mensagens de hóspedes · airbnb', chatNote: 'ilustrativo', hmIn: 'Mensagem do hóspede', hmAgentTag: 'agente de IA', hmOutTitle: 'Resposta', hmPortA: 'modelo · memória', hmPortB: 'Jev · RAG', hmPortC: 'confiança', chatFoot: 'Nomes e detalhes são ilustrativos. A empresa e os dados estão anonimizados.',
+    hmFlow: 'Como o HostMind funciona · escolha uma mensagem', chatTitle: 'mensagens de hóspedes · airbnb', chatNote: 'ilustrativo', hmIn: 'Mensagem do hóspede', hmAgentTag: 'agente de IA', hmOutTitle: 'Resposta', hmPortA: 'FAQ · RAG', hmPortB: 'skills', hmPortC: 'confiança · guardrail', hmInTag: 'chat do Airbnb', hmHuman: 'Eu reviso e envio. Minhas correções viram regras novas, e as perguntas do dia entram no FAQ à noite.', chatFoot: 'Nomes e detalhes são ilustrativos. A empresa e os dados estão anonimizados.',
     mapTitle: 'Um mapa, três negócios', mapLede: 'O mesmo mapa interativo, trocando só os dados: tempo até os parques, vendas por loja ou SLA por região. Clique nos pinos. Dados fictícios.',
     mapPowers: 'O que este mapa alimenta', jevNote: 'Etapa em azul = checagem de confiança da IA. O fluxo só age sozinho quando tem certeza; senão, uma pessoa decide.',
     problem: 'Problema.', lcProblem: 'Mais de 200 pacotes por dia eram marcados como extraviados sem estarem, inflando as perdas e a exposição diária.',
@@ -97,62 +97,48 @@ class Component extends DCLogic {
       nodes: curTab.nodes.map(function (n, i) { var j = curTab.jevAt === i; return { num: String(i + 1), label: n, more: i < curTab.nodes.length - 1,
         box: 'display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 12px;background:#071533;border:1px solid ' + (j ? ACCENT : '#16386B') }; }) };
 
-    // HostMind drawn as an n8n-style flow. Each example message lights the path it takes.
+    // HostMind drawn as an n8n-style canvas: message -> agent -> reply, with what the agent is wired to underneath.
     var HM_CASES = [
       { id: 'wifi', label: L('Wifi password', 'Senha do wifi'),
         msg: L('Hi! What\'s the wifi password?', 'Oi! Qual é a senha do wifi?'),
         reply: L('Hi Sarah! The wifi network and password are on the card by the TV and in your check-in instructions. Enjoy your stay!', 'Oi, Sarah! A rede e a senha do wifi estão no cartão ao lado da TV e nas instruções de check-in. Aproveite a estadia!'),
-        meta: L('fast path · FAQ · accuracy 97%', 'caminho rápido · FAQ · assertividade 97%'), path: ['trigger', 'parser', 'if', 'router', 'fast', 'fmt', 'out', 'human', 'loop'], chips: [], stop: false },
+        meta: L('fast path · FAQ · accuracy 97%', 'caminho rápido · FAQ · assertividade 97%'), stop: false, on: ['faq', 'conf'] },
       { id: 'room', label: L('Game room', 'Game room'),
         msg: L('Does the house have a game room?', 'A casa tem game room?'),
         reply: L('Yes! The home has a game room on the ground floor. You\'ll find the details in your check-in instructions.', 'Sim! A casa tem game room no térreo. Os detalhes estão nas instruções de check-in.'),
-        meta: L('full path · homes base · accuracy 94%', 'caminho completo · base de casas · assertividade 94%'), path: ['trigger', 'parser', 'if', 'router', 'switch', 'guard', 'score', 'fmt', 'out', 'human', 'loop'], chips: ['home'], stop: false },
+        meta: L('RAG · homes base · accuracy 94%', 'RAG · base de casas · assertividade 94%'), stop: false, on: ['rag', 'conf'] },
       { id: 'visit', label: L('Resort visitor', 'Visita no resort'),
         msg: L('Can my cousin visit us at the resort for the day?', 'Meu primo pode visitar a gente no resort durante o dia?'),
         reply: L('Day visitors are welcome. The resort asks for their name at the gate in advance, so send it to us and we\'ll register it.', 'Visitas de um dia são bem-vindas. O resort pede o nome na portaria com antecedência, então manda pra gente que fazemos o cadastro.'),
-        meta: L('resort rules · score 52 → reviewer → 78%', 'regras do resort · nota 52 → reviewer → 78%'), path: ['trigger', 'parser', 'if', 'router', 'switch', 'guard', 'score', 'review', 'fmt', 'out', 'human', 'loop'], chips: ['resort'], stop: false },
+        meta: L('RAG · resort rules · score 52 → reviewed → 78%', 'RAG · regras do resort · nota 52 → revisada → 78%'), stop: false, on: ['rag', 'conf'] },
       { id: 'pool', label: L('Pool heater broken', 'Aquecedor quebrado'),
         msg: L('The pool heater isn\'t working and we paid for it.', 'O aquecedor da piscina não está funcionando, e nós pagamos por ele.'),
         reply: L('FOR VINICIUS: paid pool heat not working, possible refund. Open a maintenance job and approve compensation.', 'PARA VINICIUS: aquecedor pago com defeito, possível reembolso. Abrir job de manutenção e aprovar compensação.'),
-        meta: L('guardrail · needs approval · stopped', 'guardrail · precisa de aprovação · parou'), path: ['trigger', 'parser', 'if', 'router', 'switch', 'guard', 'hitl', 'loop'], chips: ['maint', 'comp'], stop: true }
+        meta: L('skills: maintenance + compensation · guardrail', 'skills: manutenção + compensação · guardrail'), stop: true, on: ['skills', 'guard'] }
     ];
     var hmCur = HM_CASES.filter(function (x) { return x.id === self.state.hmCase; })[0] || HM_CASES[1];
-    var HM_NODES = {
-      trigger: { num: '1', type: 'trigger', title: L('Chat input', 'Entrada do chat'), text: L('The guest conversation pasted in, or "OK" with the Airbnb chat open.', 'A conversa do hóspede colada, ou "OK" com o chat do Airbnb aberto.') },
-      parser: { num: '2', type: 'parser', title: L('Extract context', 'Extrai o contexto'), text: L('Last guest message plus the booking: home, resort, dates, group.', 'Última mensagem do hóspede e a reserva: casa, resort, datas, grupo.') },
-      'if': { num: '3', type: 'if', title: L('Who spoke last?', 'Quem falou por último?'), text: L('Us: nothing to answer. Guest: keep going.', 'Nós: nada para responder. Hóspede: segue.') },
-      router: { num: '4', type: 'router', title: L('Classify', 'Classifica'), text: L('General question, or specific to a home or resort?', 'Pergunta geral, ou específica de uma casa ou resort?') },
-      fast: { num: '4a', type: 'fast path', title: 'FAQ', text: L('Wifi, check-in/out, towels, payments: answered straight from the FAQ.', 'Wifi, check-in/out, toalhas, pagamentos: responde direto do FAQ.') },
-      'switch': { num: '5', type: 'switch · RAG + skills', title: L('Route by topic', 'Roteia por tema'), text: L('Each topic has its own source, always traceable.', 'Cada tema tem a sua fonte, sempre rastreável.') },
-      guard: { num: '6', type: 'guardrail', title: L('Block?', 'Bloqueia?'), text: L('Needs approval, sources disagree, theft or legal threat: stops here.', 'Precisa de aprovação, fontes se contradizem, roubo ou ameaça legal: para aqui.') },
-      score: { num: '7', type: 'scorer', title: L('Confidence score', 'Nota de confiança'), text: L('Starts at 100. Loses points for claims without a source or an unknown home.', 'Começa em 100. Perde pontos por afirmação sem fonte ou casa desconhecida.') },
-      review: { num: '7b', type: 'reviewer', title: L('Self-check', 'Revisa a si mesmo'), text: L('Below 60: drops unsourced sentences, searches again, rescores.', 'Abaixo de 60: tira frases sem fonte, busca de novo e refaz a nota.') },
-      hitl: { num: '!', type: 'human in the loop', title: L('Goes to me', 'Vai pra mim'), text: L('"FOR VINICIUS: …" and the flow stops. A person decides.', '"PARA VINICIUS: …" e o fluxo para. Uma pessoa decide.') },
-      fmt: { num: '8', type: 'formatter', title: L('Style guide', 'Guia de estilo'), text: L('"We/our", warm, short paragraphs, standard signature.', '"We/our", tom acolhedor, parágrafos curtos, assinatura padrão.') },
-      out: { num: '9', type: 'output', title: L('Ready reply', 'Resposta pronta'), text: '' },
-      human: { num: '10', type: 'human', title: L('I review and send', 'Eu reviso e envio'), text: L('Nothing goes to the guest on its own.', 'Nada vai para o hóspede sozinho.') },
-      loop: { num: '11', type: 'feedback loop', title: L('Learns from fixes', 'Aprende com as correções'), text: L('My edits become style rules. The day\'s questions go into the FAQ at 11pm.', 'Minhas correções viram regras de estilo. As perguntas do dia entram no FAQ às 23h.') }
-    };
-    var hmN = {};
-    Object.keys(HM_NODES).forEach(function (k) {
-      var n = HM_NODES[k], on = hmCur.path.indexOf(k) >= 0, warn = on && (k === 'hitl' || (k === 'guard' && hmCur.stop));
-      var col = warn ? '#F0997B' : ACCENT;
-      hmN[k] = { num: n.num, type: n.type, title: n.title, text: n.text,
-        box: 'display:flex;flex-direction:column;gap:6px;min-width:0;border-radius:14px;padding:12px 14px;transition:opacity .2s,border-color .2s;' + (on ? 'background:#0D3E7C;border:1.5px solid ' + col + ';opacity:1;' : 'background:#071533;border:1.5px solid #16386B;opacity:0.45;'),
-        numStyle: "flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;border-radius:7px;padding:2px 7px;" + (on ? 'background:' + col + ';color:#071533;' : 'background:#16386B;color:#DCEEFF;') };
-    });
-    var CHIPS = [
-      { id: 'home', kind: 'RAG', name: L('Home', 'Casa') }, { id: 'price', kind: 'RAG', name: L('Prices & quick info', 'Preços e infos rápidas') },
-      { id: 'resort', kind: 'RAG', name: 'Resort' }, { id: 'booking', kind: 'RAG', name: L('Booking rules', 'Regras de reserva') },
-      { id: 'maint', kind: 'skill', name: L('Maintenance', 'Manutenção') }, { id: 'lf', kind: 'skill', name: 'Lost & Found' },
-      { id: 'comp', kind: 'skill', name: L('Compensation', 'Compensação') }
+    var HM_NODES = [
+      { id: 'faq', icon: 'FAQ', name: 'FAQ', sub: L('fast path', 'caminho rápido'), text: L('Wifi, check-in, towels, payments: answered straight from the FAQ.', 'Wifi, check-in, toalhas, pagamentos: responde direto do FAQ.') },
+      { id: 'rag', icon: 'RAG', name: 'RAG', sub: L('company rules', 'regras da empresa'), text: L('Finds the right rule for that home or resort, with the source.', 'Acha a regra certa daquela casa ou resort, com a fonte.') },
+      { id: 'skills', icon: 'SKL', name: 'Skills', sub: L('step by step', 'passo a passo'), text: L('Maintenance, lost and found, compensation.', 'Manutenção, achados e perdidos, compensação.') },
+      { id: 'conf', icon: '%', name: L('Confidence', 'Confiança'), sub: L('score + self-check', 'nota + revisão'), text: L('Starts at 100 and loses points without a source. Below 60, it reviews itself.', 'Começa em 100 e perde pontos sem fonte. Abaixo de 60, revisa a própria resposta.') },
+      { id: 'guard', icon: '!', name: 'Guardrail', sub: L('goes to me', 'vai pra mim'), text: L('Needs approval, sources disagree or a legal threat: it stops and calls me.', 'Precisa de aprovação, fontes se contradizem ou ameaça legal: para e me chama.') }
     ];
-    var hmChips = CHIPS.map(function (x) { var on = hmCur.chips.indexOf(x.id) >= 0; return { name: x.name, kind: x.kind,
-      style: "display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;" + (on ? 'background:' + ACCENT + ';color:#071533;font-weight:600;' : 'background:#071533;color:#A9CBEF;border:1px solid #16386B;') }; });
+    var hmNodes = HM_NODES.map(function (n) {
+      var on = hmCur.on.indexOf(n.id) >= 0, warn = on && n.id === 'guard';
+      var col = warn ? '#F0997B' : ACCENT;
+      return { icon: n.icon, name: n.name, sub: n.sub, text: n.text,
+        box: 'position:relative;display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:14px;transition:opacity .2s,border-color .2s;' + (on ? 'background:#0D3E7C;border:1.5px solid ' + col + ';opacity:1;' : 'background:#071533;border:1.5px solid #16386B;opacity:0.5;'),
+        iconStyle: "align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;border-radius:8px;padding:3px 7px;" + (on ? 'background:' + col + ';color:#071533;' : 'background:#16386B;color:#DCEEFF;'),
+        stub: 'hm-stub' + (on ? (warn ? ' hm-warn' : ' hm-on') : '') };
+    });
     var hmCases = HM_CASES.map(function (x) { var on = x.id === hmCur.id; return { label: x.label, pick: function () { self.setState({ hmCase: x.id }); }, pressed: on ? 'true' : 'false',
       style: 'min-height:40px;padding:0 14px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#071533;border:1px solid ' + ACCENT + ';font-weight:600;' : 'background:transparent;color:#DCEEFF;border:1px solid #1579E6;') }; });
-    var hmOut = { msg: hmCur.msg, reply: hmCur.reply, meta: hmCur.meta, stop: hmCur.stop, sent: !hmCur.stop,
-      replyBox: 'border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;' + (hmCur.stop ? 'background:#FBE3DA;color:#5A2516;' : 'background:#EAF6FF;color:#071533;') };
+    var hmOut = { msg: hmCur.msg, reply: hmCur.reply, meta: hmCur.meta,
+      outLabel: hmCur.stop ? L('stopped · goes to me', 'parou · vai pra mim') : L('ready for my review', 'pronta para eu revisar'),
+      outStyle: "align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 10px;" + (hmCur.stop ? 'background:#F0997B;color:#071533;' : 'background:' + ACCENT + ';color:#071533;'),
+      replyBox: 'border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;' + (hmCur.stop ? 'background:#FBE3DA;color:#5A2516;' : 'background:#EAF6FF;color:#071533;'),
+      agentRules: L('classify the question · fetch the right source · follow the style guide · if unsure, call me', 'classifica a pergunta · busca a fonte certa · segue o guia de estilo · sem certeza, me chama') };
 
     var lcSteps = [
       { kind: 'data', title: L('Daily pipeline', 'Pipeline diário'), text: L('Python and SQL with raw, clean and reporting layers.', 'Python e SQL com camadas bruta, tratada e de relatório.') },
@@ -205,7 +191,7 @@ class Component extends DCLogic {
         { v: '12', l: L('people on the guest team supported', 'pessoas do time apoiadas') },
         { v: '7', l: L('n8n workflows in production', 'workflows n8n em produção') }
       ],
-      hmN: hmN, hmChips: hmChips, hmCases: hmCases, hm: hmOut,
+      hmNodes: hmNodes, hmCases: hmCases, hm: hmOut,
       tabs: tabs, flow: flow, isHosp: this.state.tab === 'hosp', isSales: this.state.tab === 'sales', isOps: this.state.tab === 'ops',
       lcSteps: lcSteps,
       lcResults: [
