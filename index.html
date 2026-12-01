@@ -144,24 +144,39 @@
 </sc-for>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A9CBEF">{{c.hmFlow}}</div>
-<sc-for list="{{hmSteps}}" as="s" hint-placeholder-count="5">
-<div style="{{s.box}}">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5BAFF9; width: 20px">{{s.num}}</span>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-size: 15px; font-weight: 600">{{s.title}}</span><span style="font-size: 13px; color: #A9CBEF; line-height: 1.5">{{s.text}}</span></span>
-<span style="{{s.tagStyle}}">{{s.tag}}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{hmCases}}" as="hc" hint-placeholder-count="3"><button type="button" onClick="{{hc.pick}}" aria-pressed="{{hc.pressed}}" style="{{hc.style}}">{{hc.label}}</button></sc-for></div>
 </div>
+<div class="hm-canvas">
+<div class="hm-top">
+<div class="hm-msg" style="background: #0A1F44; border: 1.5px solid #16386B; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 7px; background: #16386B; color: #5BAFF9; display: flex; align-items: center; justify-content: center; font-size: 13px">✉</span>{{c.hmIn}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9CBEF; border: 1px solid #16386B; border-radius: 999px; padding: 2px 8px">n8n · Airbnb</span></div>
+<div style="background: #D6E8FA; color: #071533; border-radius: 12px 12px 12px 4px; padding: 10px 12px; font-size: 14px; line-height: 1.45">{{hm.msg}}</div>
+</div>
+<div class="hm-arrow hm-a1" aria-hidden="true">→</div>
+<div class="hm-agent" style="background: #0A1F44; border: 2px solid #EAF6FF; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700"><span style="width: 30px; height: 30px; border-radius: 8px; background: #EAF6FF; color: #071533; display: flex; align-items: center; justify-content: center; font-size: 15px">◉</span>HostMind</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #071533; background: #5BAFF9; border-radius: 999px; padding: 2px 8px">{{c.hmAgentTag}}</span></div>
+<div style="background: #071533; border: 1px solid #1579E6; border-radius: 12px; padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.5; color: #DCEEFF">{{hm.agentRules}}</div>
+<div style="display: flex; justify-content: space-between; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9CBEF"><span>{{c.hmPortA}}</span><span>{{c.hmPortB}}</span><span>{{c.hmPortC}}</span></div>
+</div>
+<div class="hm-arrow hm-a2" aria-hidden="true">→</div>
+<div class="hm-reply" style="background: #0A1F44; border: 1.5px solid #16386B; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 7px; background: #16386B; color: #5BAFF9; display: flex; align-items: center; justify-content: center; font-size: 13px">✓</span>{{c.hmOutTitle}}</div>
+<span style="{{hm.outStyle}}">{{hm.outLabel}}</span>
+<div style="{{hm.replyBox}}">{{hm.reply}}</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9CBEF">{{hm.meta}}</div>
+</div>
+</div>
+<div class="hm-trunk" aria-hidden="true"></div>
+<div class="hm-subs">
+<sc-for list="{{hmNodes}}" as="n" hint-placeholder-count="5">
+<div style="{{n.box}}"><span class="{{n.stub}}" aria-hidden="true"></span><span style="{{n.iconStyle}}">{{n.icon}}</span><div style="display: flex; flex-direction: column"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">{{n.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9CBEF">{{n.sub}}</span></div><span style="font-size: 13px; line-height: 1.45; color: #DCEEFF">{{n.text}}</span></div>
 </sc-for>
 </div>
-<div style="flex: 1 1 360px; min-width: 0; background: #EAF6FF; color: #071533; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E6E7A"><span>{{c.chatTitle}}</span><span>{{c.chatNote}}</span></div>
-<sc-for list="{{chat}}" as="ch" hint-placeholder-count="6">
-<div style="{{ch.wrap}}"><div style="{{ch.bubble}}">{{ch.text}}</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{ch.metaColor}}">{{ch.meta}}</div></div>
-</sc-for>
-<div style="font-size: 12px; color: #5E6E7A; margin-top: auto">{{c.chatFoot}}</div>
 </div>
+<div style="font-size: 12px; color: #A9CBEF">{{c.chatFoot}}</div>
 </div>
 </div>
 </sc-if>
