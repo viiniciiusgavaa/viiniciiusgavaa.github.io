@@ -1,11 +1,11 @@
 /* Main */
-body{margin:0;background:#05161A}
-a{color:#D9A441}a:hover{color:#E8C373}
+body{margin:0;background:#071533}
+a{color:#5BAFF9}a:hover{color:#B9DEFF}
 section[id],footer[id],header[id]{scroll-margin-top:84px}
 .lift{transition:transform .18s ease,border-color .18s ease}
-.lift:hover{transform:translateY(-2px);border-color:#D9A441 !important}
-.ghost:hover{border-color:#D9A441 !important;color:#F6F1E9 !important}
-.gold:hover{background:#E8C373 !important}
+.lift:hover{transform:translateY(-2px);border-color:#5BAFF9 !important}
+.ghost:hover{border-color:#5BAFF9 !important;color:#EAF6FF !important}
+.gold:hover{background:#B9DEFF !important}
 @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
 .pulse{animation:pulse 1.8s ease-out infinite}
 @media (max-width: 760px){.nl{display:none !important}.h1{font-size:40px !important}}

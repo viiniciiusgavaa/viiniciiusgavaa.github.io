@@ -22,7 +22,7 @@ Plain static HTML, CSS and JavaScript, served by GitHub Pages. No build step, no
 - `index.html` — page shell and the component templates (`<template id="tpl-...">`)
 - `js/dc-lite.js` — a ~150-line template runtime: `{{holes}}`, loops (`<sc-for>`), conditions (`<sc-if>`), child components and `setState`
 - `js/components.js` — the page and the three maps as small components
-- `css/site.css` — styles (palette: teal #05161A / #072E33 / #0C7075 with gold #D9A441)
+- `css/site.css` — styles (palette "Glacier Blue": navy #071533 / #0A1F44 / #0D3E7C with blue #1579E6 and #5BAFF9)
 
 ### Security
 
