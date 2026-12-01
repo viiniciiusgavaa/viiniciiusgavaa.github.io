@@ -1,5 +1,5 @@
 DC.register('Main', (function () {
-var ACCENT = '#5BAFF9', CREAM = '#EAF6FF', SLATE = '#A9CBEF';
+var ACCENT = '#4A6BFF', CREAM = '#FFFFFF', SLATE = '#9AA6D6';
 var COPY = {
   en: {
     status: 'Open to remote · Contractor', photoTag: 'Vitória, ES · Remote', navWork: 'Work', navLearn: 'Start here', navJourney: 'Journey', navAgent: 'My agent', navCta: 'Get in touch', langLabel: 'Language',
@@ -60,12 +60,12 @@ class Component extends DCLogic {
     try { document.documentElement.lang = pt ? 'pt-BR' : 'en'; } catch (e) {}
     var L = function (en, p) { return pt ? p : en; };
     var c = pt ? COPY.pt : COPY.en;
-    var pill = function (on) { return 'min-height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:13px;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#071533;' : 'background:transparent;color:' + SLATE + ';'); };
+    var pill = function (on) { return 'min-height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:13px;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#050818;' : 'background:transparent;color:' + SLATE + ';'); };
     var tagStyle = function (kind) {
-      var m = kind === 'ai' ? 'background:' + ACCENT + ';color:#071533;' : kind === 'data' ? 'background:transparent;color:' + CREAM + ';border:1px solid #1579E6;' : 'background:#16386B;color:#DCEEFF;';
+      var m = kind === 'ai' ? 'background:' + ACCENT + ';color:#050818;' : kind === 'data' ? 'background:transparent;color:' + CREAM + ';border:1px solid #2546F5;' : 'background:#232C5E;color:#E8ECFF;';
       return "font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 9px;white-space:nowrap;" + m;
     };
-    var stepBox = function (hi) { return 'display:flex;align-items:flex-start;gap:12px;border-radius:14px;padding:12px 14px;background:#071533;border:1px solid ' + (hi ? ACCENT : '#16386B'); };
+    var stepBox = function (hi) { return 'display:flex;align-items:flex-start;gap:12px;border-radius:14px;padding:12px 14px;background:#050818;border:1px solid ' + (hi ? ACCENT : '#232C5E'); };
     var tagName = function (kind) { return kind === 'ai' ? L('AI', 'IA') : kind === 'data' ? L('Data', 'Dados') : L('Automation', 'Automação'); };
 
     var WORKS = [
@@ -75,7 +75,7 @@ class Component extends DCLogic {
     var works = WORKS.map(function (w) {
       var on = self.state.work === w.id;
       return Object.assign({}, w, { on: on ? 'true' : 'false', pick: function () { self.setState({ work: w.id }); },
-        style: 'display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font:inherit;border-radius:18px;padding:18px;' + (on ? 'background:#0D3E7C;border:1.5px solid ' + ACCENT + ';' : 'background:#0A1F44;border:1.5px solid #16386B;') });
+        style: 'display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font:inherit;border-radius:18px;padding:18px;' + (on ? 'background:#16207A;border:1.5px solid ' + ACCENT + ';' : 'background:#0C1233;border:1.5px solid #232C5E;') });
     });
 
     var TABS = [
@@ -90,12 +90,12 @@ class Component extends DCLogic {
     var tabs = TABS.map(function (t) {
       var on = t.id === self.state.tab;
       return { label: t.label, on: on ? 'true' : 'false', pick: function () { self.setState({ tab: t.id }); },
-        style: 'min-height:40px;padding:0 16px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;font-weight:500;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#071533;border:1px solid ' + ACCENT + ';' : 'background:transparent;color:#DCEEFF;border:1px solid #1579E6;') };
+        style: 'min-height:40px;padding:0 16px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;font-weight:500;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#050818;border:1px solid ' + ACCENT + ';' : 'background:transparent;color:#E8ECFF;border:1px solid #2546F5;') };
     });
     var flow = { title: curTab.title, status: curTab.live ? L('● Live in HostMind', '● No ar no HostMind') : L('Example flow', 'Fluxo de exemplo'),
-      statusStyle: "font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 10px;" + (curTab.live ? 'background:' + ACCENT + ';color:#071533' : 'border:1px solid #1579E6;color:#DCEEFF'),
+      statusStyle: "font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 10px;" + (curTab.live ? 'background:' + ACCENT + ';color:#050818' : 'border:1px solid #2546F5;color:#E8ECFF'),
       nodes: curTab.nodes.map(function (n, i) { var j = curTab.jevAt === i; return { num: String(i + 1), label: n, more: i < curTab.nodes.length - 1,
-        box: 'display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 12px;background:#071533;border:1px solid ' + (j ? ACCENT : '#16386B') }; }) };
+        box: 'display:flex;align-items:center;gap:8px;border-radius:12px;padding:9px 12px;background:#050818;border:1px solid ' + (j ? ACCENT : '#232C5E') }; }) };
 
     // HostMind drawn as an n8n-style canvas: message -> agent -> reply, with what the agent is wired to underneath.
     var HM_CASES = [
@@ -129,16 +129,16 @@ class Component extends DCLogic {
       var checked = !on && n.id === 'faq'; // Jev always looks first, even when no Quick Reply fits
       var col = warn ? '#F0997B' : ACCENT;
       return { icon: n.icon, name: n.name, sub: n.sub, text: n.text,
-        box: 'position:relative;display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:14px;transition:opacity .2s,border-color .2s;' + (on ? 'background:#0D3E7C;border:1.5px solid ' + col + ';opacity:1;' : checked ? 'background:#0A1F44;border:1.5px dashed ' + ACCENT + ';opacity:0.85;' : 'background:#071533;border:1.5px solid #16386B;opacity:0.5;'),
-        iconStyle: "align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;border-radius:8px;padding:3px 7px;" + (on ? 'background:' + col + ';color:#071533;' : 'background:#16386B;color:#DCEEFF;'),
+        box: 'position:relative;display:flex;flex-direction:column;gap:6px;border-radius:16px;padding:14px;transition:opacity .2s,border-color .2s;' + (on ? 'background:#16207A;border:1.5px solid ' + col + ';opacity:1;' : checked ? 'background:#0C1233;border:1.5px dashed ' + ACCENT + ';opacity:0.85;' : 'background:#050818;border:1.5px solid #232C5E;opacity:0.5;'),
+        iconStyle: "align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;border-radius:8px;padding:3px 7px;" + (on ? 'background:' + col + ';color:#050818;' : 'background:#232C5E;color:#E8ECFF;'),
         stub: 'hm-stub' + (on || checked ? (warn ? ' hm-warn' : ' hm-on') : '') };
     });
     var hmCases = HM_CASES.map(function (x) { var on = x.id === hmCur.id; return { label: x.label, pick: function () { self.setState({ hmCase: x.id }); }, pressed: on ? 'true' : 'false',
-      style: 'min-height:40px;padding:0 14px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#071533;border:1px solid ' + ACCENT + ';font-weight:600;' : 'background:transparent;color:#DCEEFF;border:1px solid #1579E6;') }; });
+      style: 'min-height:40px;padding:0 14px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#050818;border:1px solid ' + ACCENT + ';font-weight:600;' : 'background:transparent;color:#E8ECFF;border:1px solid #2546F5;') }; });
     var hmOut = { msg: hmCur.msg, reply: hmCur.reply, meta: hmCur.meta,
       outLabel: hmCur.stop ? L('stopped · goes to me', 'parou · vai pra mim') : L('ready for my review', 'pronta para eu revisar'),
-      outStyle: "align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 10px;" + (hmCur.stop ? 'background:#F0997B;color:#071533;' : 'background:' + ACCENT + ';color:#071533;'),
-      replyBox: 'border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;' + (hmCur.stop ? 'background:#FBE3DA;color:#5A2516;' : 'background:#EAF6FF;color:#071533;'),
+      outStyle: "align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:12px;border-radius:999px;padding:3px 10px;" + (hmCur.stop ? 'background:#F0997B;color:#050818;' : 'background:' + ACCENT + ';color:#050818;'),
+      replyBox: 'border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;' + (hmCur.stop ? 'background:#FBE3DA;color:#5A2516;' : 'background:#FFFFFF;color:#050818;'),
       agentRules: L('classify the question · fetch the right source · follow the style guide · if unsure, call me', 'classifica a pergunta · busca a fonte certa · segue o guia de estilo · sem certeza, me chama') };
 
     var lcSteps = [
@@ -147,7 +147,7 @@ class Component extends DCLogic {
       { kind: 'auto', title: L('Investigation app', 'App de investigação'), text: L('An AppSheet app turns the flags into a daily queue for 10 operators.', 'Um app no AppSheet transforma os alertas numa fila diária para 10 operadores.') }
     ].map(function (s, i) { return Object.assign({}, s, { num: String(i + 1), tag: tagName(s.kind), tagStyle: tagStyle(s.kind), box: stepBox(false) }); });
 
-    var postStyle = function (soon) { return 'display:flex;flex-direction:column;gap:14px;text-decoration:none;border-radius:20px;padding:20px;min-height:360px;box-sizing:border-box;' + (soon ? 'background:#071533;border:1.5px dashed #1579E6;opacity:0.62;' : 'background:#0A1F44;border:1.5px solid #16386B;'); };
+    var postStyle = function (soon) { return 'display:flex;flex-direction:column;gap:14px;text-decoration:none;border-radius:20px;padding:20px;min-height:360px;box-sizing:border-box;' + (soon ? 'background:#050818;border:1.5px dashed #2546F5;opacity:0.62;' : 'background:#0C1233;border:1.5px solid #232C5E;'); };
     var LI = 'https://www.linkedin.com/in/viniciusgavaa';
     var posts = [
       { num: 'POST 01', tag: L('live', 'no ar'), href: 'https://www.linkedin.com/feed/update/urn:li:activity:7525218036639866880/', title: L('One map, endless possibilities.', 'Um mapa, infinitas possibilidades.'), text: L('Why drawing a process makes it obvious, and how one map turned into an AI agent and a whole new process.', 'Por que desenhar um processo deixa tudo mais claro, e como um mapa virou um agente de IA e um processo novo.'), art: '● Magic Kingdom   12 min\n● Epcot            9 min\n● Universal       21 min\n✈ MCO             24 min', soon: false },
@@ -165,7 +165,7 @@ class Component extends DCLogic {
     var jobs = JOBS.map(function (j, i) {
       var open = self.state.job === i;
       return Object.assign({}, j, { isOpen: open, open: open ? 'true' : 'false', icon: open ? '−' : '+', pick: function () { self.setState({ job: open ? -1 : i }); },
-        style: 'display:flex;align-items:flex-start;gap:16px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:' + (open ? '#0A1F44' : 'transparent') + ';border:0;border-bottom:1px solid #16386B;border-radius:' + (open ? '14px' : '0') + ';padding:16px 14px' });
+        style: 'display:flex;align-items:flex-start;gap:16px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:' + (open ? '#0C1233' : 'transparent') + ';border:0;border-bottom:1px solid #232C5E;border-radius:' + (open ? '14px' : '0') + ';padding:16px 14px' });
     });
 
     var cur = CMDS.filter(function (x) { return x.id === self.state.cmd; })[0];
@@ -216,7 +216,7 @@ class Component extends DCLogic {
       ],
       askText: cur.label, answerText: pt ? cur.pt : cur.en,
       cmds: CMDS.map(function (x) { var on = x.id === self.state.cmd; return { label: x.label, pick: function () { self.setState({ cmd: x.id }); },
-        style: 'min-height:40px;padding:0 14px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:13px;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#071533;border:1px solid ' + ACCENT + ';' : 'background:transparent;color:#DCEEFF;border:1px solid #1579E6;') }; })
+        style: 'min-height:40px;padding:0 14px;border-radius:999px;font-family:JetBrains Mono,monospace;font-size:13px;cursor:pointer;' + (on ? 'background:' + ACCENT + ';color:#050818;border:1px solid ' + ACCENT + ';' : 'background:transparent;color:#E8ECFF;border:1px solid #2546F5;') }; })
     };
   }
 }
@@ -272,7 +272,7 @@ class Component extends DCLogic {
     const mins = (p, d) => Math.round(Math.hypot(d.x - p.x, d.y - p.y) * 0.055) + 5;
     const routes = DEST.map((d, i) => ({
       d: curve(P.x, P.y, d.x, d.y, d.kind === 'air' ? -0.12 : (i % 2 ? 0.14 : -0.1)),
-      color: d.kind === 'air' ? '#EAF6FF' : '#B9DEFF',
+      color: d.kind === 'air' ? '#FFFFFF' : '#C7D2FF',
       dash: d.kind === 'air' ? '7 7' : 'none'
     }));
     const dests = DEST.map((d) => {
@@ -289,8 +289,8 @@ class Component extends DCLogic {
     const pins = PROPS.map((p, i) => ({
       name: p.name, left: (p.x / 10) + '%', top: (p.y / 6.4) + '%',
       size: i === sel ? '16px' : (p.hub ? '14px' : '11px'),
-      fill: i === sel ? '#EAF6FF' : (p.hub ? '#B9DEFF' : '#5BAFF9'),
-      glow: i === sel ? '0 0 0 4px rgba(91,175,249,0.45), 0 0 18px rgba(91,175,249,0.6)' : '0 0 8px rgba(91,175,249,0.5)',
+      fill: i === sel ? '#FFFFFF' : (p.hub ? '#C7D2FF' : '#4A6BFF'),
+      glow: i === sel ? '0 0 0 4px rgba(74,107,255,0.45), 0 0 18px rgba(74,107,255,0.6)' : '0 0 8px rgba(74,107,255,0.5)',
       pick: () => this.setState({ sel: i, q: '' })
     }));
     const q = (this.state.q || '').toLowerCase();
@@ -362,7 +362,7 @@ class Component extends DCLogic {
     const top = STORES.map((s, i) => ({
       name: s.name, sales: s.sales, salesLabel: money(s.sales),
       bar: Math.round(100 * s.sales / max) + '%',
-      rowBg: i === sel ? '#0A1F44' : 'transparent',
+      rowBg: i === sel ? '#0C1233' : 'transparent',
       pick: () => this.setState({ sel: i })
     })).sort((a, b) => b.sales - a.sales).slice(0, 3);
     const tSales = STORES.reduce((a, s) => a + s.sales, 0);
@@ -386,7 +386,7 @@ class Component extends DCLogic {
       sel: {
         name: S.name, dist: dist,
         growth: (S.growth > 0 ? '+' : '') + S.growth + '%',
-        growthColor: S.growth >= 0 ? '#B9DEFF' : '#F0997B'
+        growthColor: S.growth >= 0 ? '#C7D2FF' : '#F0997B'
       },
       routes: routes, pins: pins, top: top, kpis: kpis, cardRows: cardRows
     };
@@ -438,7 +438,7 @@ class Component extends DCLogic {
     });
     const pins = REGIONS.map((r, i) => ({
       name: r.name, otif: r.otif, color: colorOf(r),
-      fill: i === sel ? colorOf(r) : '#040D22',
+      fill: i === sel ? colorOf(r) : '#04061A',
       left: (r.x / 10) + '%', top: (r.y / 6.4) + '%',
       size: i === sel ? '18px' : '12px',
       lx: r.side === 'right' ? '34px' : 'auto', rx: r.side === 'left' ? '34px' : 'auto',
