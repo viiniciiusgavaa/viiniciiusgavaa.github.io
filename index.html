@@ -288,7 +288,7 @@
 <div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9AA6D6">{{c.edu}}</div>
 <sc-for list="{{edu}}" as="e" hint-placeholder-count="4">
-<div style="display: flex; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4A6BFF; width: 40px; flex: 0 0 auto">{{e.y}}</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{e.t}}</span><span style="font-size: 13px; color: #9AA6D6">{{e.s}}</span></span></div>
+<div style="display: flex; gap: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4A6BFF; width: 40px; flex: 0 0 auto">{{e.y}}</span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{e.t}}</span><span style="font-size: 13px; color: #9AA6D6">{{e.s}}</span><sc-for list="{{e.items}}" as="it" hint-placeholder-count="0"><span style="display: flex; gap: 8px; margin-top: 6px"><span style="font-size: 13px; color: {{it.c}}; width: 12px; flex: 0 0 auto">{{it.i}}</span><span style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600; color: #E8ECFF">{{it.n}}</span><span style="font-size: 12px; color: #9AA6D6">{{it.d}}</span></span></span></sc-for></span></div>
 </sc-for>
 </div>
 <div style="background: #0C1233; border: 1px solid #232C5E; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
