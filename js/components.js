@@ -245,11 +245,11 @@ class Component extends DCLogic {
       ],
       posts: posts, jobs: jobs,
       edu: [
-        { y: '2026', t: 'Proficient AI Engineer', s: L('Ed Donner · track in progress, 3 of 5 done', 'Ed Donner · trilha em andamento, 3 de 5 concluídos'), items: [
+        { y: '2026', t: 'Proficient AI Engineer', s: L('Ed Donner · track in progress, 4 of 5 done', 'Ed Donner · trilha em andamento, 4 de 5 concluídos'), items: [
           { i: '✓', c: ACCENT, n: 'AI Engineer Core Track', d: 'LLM Engineering, RAG, QLoRA, Agents' },
           { i: '✓', c: ACCENT, n: 'AI Builder with n8n', d: L('Agents and voice agents', 'Agentes e agentes de voz') },
           { i: '✓', c: ACCENT, n: 'AI Leadership', d: L('Commercial value with AI', 'Valor comercial com IA') },
-          { i: '○', c: SLATE, n: 'AI Engineer Agentic Track', d: L('Agent architectures, frameworks and MCP · to complete', 'Arquiteturas de agentes, frameworks e MCP · a concluir') },
+          { i: '✓', c: ACCENT, n: 'AI Engineer Agentic Track', d: L('Agent architectures, frameworks and MCP', 'Arquiteturas de agentes, frameworks e MCP') },
           { i: '○', c: SLATE, n: 'AI Engineer MLOps Track', d: L('Vercel, AWS, GCP, Azure, LangFlow · to complete', 'Vercel, AWS, GCP, Azure, LangFlow · a concluir') }
         ] },
         { y: '2022', t: L('Postgraduate in Logistics and Supply Chain Management Engineering', 'Pós-graduação em Engenharia de Gestão Logística e Supply Chain'), s: 'PUCPR', items: [] },
