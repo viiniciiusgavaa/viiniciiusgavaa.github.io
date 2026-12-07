@@ -245,10 +245,16 @@ class Component extends DCLogic {
       ],
       posts: posts, jobs: jobs,
       edu: [
-        { y: '2026', t: 'AI Engineer Core Track', s: 'Ed Donner' },
-        { y: '2022', t: L('Postgraduate in Logistics and Supply Chain Management Engineering', 'Pós-graduação em Engenharia de Gestão Logística e Supply Chain'), s: 'PUCPR' },
-        { y: '2018', t: L('B.Sc. in Civil Engineering', 'Bacharelado em Engenharia Civil'), s: L('Vila Velha University', 'Universidade Vila Velha') },
-        { y: '2016', t: L('Technologist in Logistics', 'Tecnólogo em Logística'), s: 'IFES' }
+        { y: '2026', t: 'Proficient AI Engineer', s: L('Ed Donner · track in progress, 3 of 5 done', 'Ed Donner · trilha em andamento, 3 de 5 concluídos'), items: [
+          { i: '✓', c: ACCENT, n: 'AI Engineer Core Track', d: 'LLM Engineering, RAG, QLoRA, Agents' },
+          { i: '✓', c: ACCENT, n: 'AI Builder with n8n', d: L('Agents and voice agents', 'Agentes e agentes de voz') },
+          { i: '✓', c: ACCENT, n: 'AI Leadership', d: L('Commercial value with AI', 'Valor comercial com IA') },
+          { i: '○', c: SLATE, n: 'AI Engineer Agentic Track', d: L('Agent architectures, frameworks and MCP · to complete', 'Arquiteturas de agentes, frameworks e MCP · a concluir') },
+          { i: '○', c: SLATE, n: 'AI Engineer MLOps Track', d: L('Vercel, AWS, GCP, Azure, LangFlow · to complete', 'Vercel, AWS, GCP, Azure, LangFlow · a concluir') }
+        ] },
+        { y: '2022', t: L('Postgraduate in Logistics and Supply Chain Management Engineering', 'Pós-graduação em Engenharia de Gestão Logística e Supply Chain'), s: 'PUCPR', items: [] },
+        { y: '2018', t: L('B.Sc. in Civil Engineering', 'Bacharelado em Engenharia Civil'), s: L('Vila Velha University', 'Universidade Vila Velha'), items: [] },
+        { y: '2016', t: L('Technologist in Logistics', 'Tecnólogo em Logística'), s: 'IFES', items: [] }
       ],
       skills: ['n8n', 'LangChain', 'RAG', 'LLMs', 'Prompt engineering', 'Claude Code', 'APIs', 'Python', 'SQL', 'BigQuery', 'Looker Studio', 'Power BI', L('Discovery workshops', 'Workshops de discovery'), L('Process mapping', 'Mapeamento de processos'), 'UAT', 'Go-live', 'Jira', 'Scrum', 'TMS · ERP · WMS', 'Lean Six Sigma Green Belt'],
       roadmap: [
