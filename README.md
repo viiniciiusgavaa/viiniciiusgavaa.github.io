@@ -1,6 +1,6 @@
 # viiniciiusgavaa.github.io
 
-Personal site of **Vinicius Gava** — Implementation Consultant for AI and workflow automation.
+Personal site of **Vinicius Gava** — AI Implementation Engineer: RAG agents, AI automation and LLM evals.
 
 🔗 **Live:** https://viiniciiusgavaa.github.io
 
@@ -8,7 +8,7 @@ Personal site of **Vinicius Gava** — Implementation Consultant for AI and work
 
 English and Portuguese (EN/PT toggle in the menu; the choice is remembered).
 
-- **Intro** — "I still lead a team. Some of them are AI agents." 8 years leading 24/7 operations, now building AI agents with a person in the loop.
+- **Intro** — "I still lead a team. Some of them are AI agents." 10 years leading 24/7 operations, now building AI agents with a person in the loop.
 - **01 · Interactive map** — one map component reused for three businesses (hospitality, sales, operations). All map data is fictional.
 - **02 · Behind the map** — HostMind (AI guest-messaging agent, n8n + LangChain + RAG) and LostCheck (missing-package pipeline, −90% misclassified).
 - **03 · AI, demystified** — a weekly LinkedIn series that explains AI agents in plain words.
