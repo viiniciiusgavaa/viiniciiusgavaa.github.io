@@ -136,7 +136,7 @@
       var an = attr.name;
       var av = attr.value;
       if (an.indexOf('hint-') === 0) continue;
-      var lower = an.toLowerCase();
+      var lower = an.toLowerCase().replace('on:', 'on'); // on:click keeps the CSP console clean
       if (lower.indexOf('on') === 0) {
         var wm = WHOLE.exec(av);
         var fn = wm ? lookup(wm[1], scope) : null;
