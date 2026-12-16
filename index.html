@@ -42,7 +42,7 @@
 <main>
 <header id="top" class="w hero">
 <div><p class="loc">{{c.loc}}</p><h1>{{c.h1a}}<span>{{c.h1b}}</span></h1><p class="lede">{{c.lede}}</p>
-<div class="acts"><a class="btn" href="#work">{{c.ctaWork}} ↓</a><a class="tl" href="https://www.linkedin.com/in/viniciusgavaa">LinkedIn ↗</a><a class="tl" href="https://github.com/viiniciiusgavaa">GitHub ↗</a></div></div>
+<div class="acts"><a class="btn" href="{{c.cvFile}}" target="_blank" rel="noopener">{{c.cvBtn}}</a><a class="tl" href="#work">{{c.ctaWork}} ↓</a><a class="tl" href="https://www.linkedin.com/in/viniciusgavaa">LinkedIn ↗</a></div></div>
 <img src="assets/vinicius.jpg" alt="Vinicius Gava" width="600" height="720">
 </header>
 <div class="w"><ul class="cos" aria-label="{{c.cosLabel}}"><li>Mercado Livre</li><li>Cainiao (Alibaba Group)</li><li>Autoglass</li><li>Social Solutions</li><li>Integralis Labs</li></ul></div>
@@ -204,7 +204,7 @@
 <svg class="route" viewBox="0 0 1440 230" fill="none" aria-hidden="true"><path d="M-900 190H0C60 190 80 150 129 150 C280 150 290 60 438 60 C590 60 600 160 747 160" class="r1"/><path d="M747 160 C900 160 900 80 1056 80 C1200 80 1260 20 1440 20H2400" class="r2"/><path d="M129 172 V230" class="rs"/><circle cx="129" cy="150" r="19" class="rd a"/><path d="M438 82 V230" class="rs"/><circle cx="438" cy="60" r="19" class="rd a"/><path d="M747 182 V230" class="rs"/><circle cx="747" cy="160" r="19" class="rd g"/><path d="M1056 102 V230" class="rs"/><circle cx="1056" cy="80" r="19" class="rd w"/></svg>
 <div class="w"><ol class="steps"><sc-for list="{{pipe}}" as="s"><li class="{{s.cls}}"><h3>{{s.title}}</h3><p>{{s.text}}</p></li></sc-for></ol></div></section>
 
-<section id="journey" class="jour"><div class="w"><div class="jh"><h2>{{c.jTitle}}</h2><a class="pill" href="https://www.linkedin.com/in/viniciusgavaa">{{c.jLink}} ↗</a></div>
+<section id="journey" class="jour"><div class="w"><div class="jh"><h2>{{c.jTitle}}</h2><a class="pill" href="{{c.cvFile}}" target="_blank" rel="noopener">{{c.jLink}} ↗</a></div>
 <ol class="rows"><sc-for list="{{jobs}}" as="j"><li class="{{j.cls}}"><span class="dot" aria-hidden="true"></span><time>{{j.when}}</time><div><b>{{j.company}}</b><small>{{j.role}}</small></div><p>{{j.text}}</p></li></sc-for></ol>
 <div class="extra"><div><h3>{{c.edu}}</h3><ul class="edu"><sc-for list="{{edu}}" as="e"><li><time>{{e.y}}</time><span><b>{{e.t}}</b><small>{{e.s}}</small></span></li></sc-for></ul></div>
 <div><h3>{{c.toolbox}}</h3><div class="tags"><sc-for list="{{skills}}" as="sk"><i>{{sk}}</i></sc-for></div></div></div>
